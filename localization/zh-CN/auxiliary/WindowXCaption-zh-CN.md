@@ -1,0 +1,117 @@
+# WindowXCaption 窗体X 标题栏辅助类
+[返回目录](../index)  
+
+版本跟踪:&nbsp;&nbsp; _`v2.2.12-alpha`_  
+
+
+## 概述
+
+类名:&nbsp;&nbsp;&nbsp;&nbsp;_`WindowXCaption`_  
+命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.UI.Silver_  
+位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Helpers/WindowXCaption.cs_  
+静态类  
+  
+提供一系列属性和方法, 用于定义 [_Window_](WindowX-zh-CN) 控件的标题栏。  
+
+
+***
+
+## 备注
+
+### 属性间的相互作用
+该类型没有此内容。  
+  
+### 自定义样式提示
+_`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属性绑定。如果在后者上使用了渐变色色彩画刷或图像色彩画刷，建议将 _`WindowXCaption.Background`_ 附加属性设置为 `Transparent` 以获得更好的显示效果。   
+当_`WindowXCaption.Background`_ 附加属性的值设为 `Transparent` 或 `Null` 时, _`WindowXCaption.ShadowColor`_ 附加属性将失效，窗体标题栏不会具有阴影效果。  
+如果在 _`WindowXCaption.HeaderTemplate`_ 附加属性的模板中添加了可以使用鼠标交互的控件（例如 _`Button`_ , _`TextBox`_ 等），必须在这些控件上添加 `pu:WindowX.IsDragMoveArea="False"` 附加属性。否则，鼠标可能无法点击到这些控件。 
+  
+***
+  
+## 附加属性
+
+### _Height_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Double`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_35.0_  
+获取或设置窗体标题栏区域的显示高度。当该属性的值发生变化时，将同时改变 _`WindowChrome.WindowChrome.Height`_ 附加属性的值，这将影响标题栏可拖拽区域的高度。若将该值设为 `0`，标题栏将被隐藏。  
+  
+### _Padding_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `Background`}_  
+获取或设置窗体标题栏区域的内边距。  
+  
+### _Foreground_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `Foreground`}_  
+获取或设置窗体标题栏区域的前景色彩画刷。  
+  
+### _Background_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `Background`}_  
+获取或设置窗体标题栏区域的背景色彩画刷。  
+ 
+### _BorderBrush_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{x:Null}_  
+获取或设置窗体标题栏区域的边框色彩画刷。  
+  
+### _BorderBrush_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{x:Null}_  
+获取或设置窗体标题栏区域的边框色彩画刷。  
+ 
+### _BorderThickness_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Thickness`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
+获取或设置窗体标题栏区域的边框色彩画刷。  
+ 
+### _ShadowColor_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Media.Color ?`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
+获取或设置窗体标题栏区域的边框色彩画刷。  
+  
+### _HeaderTemplate_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.DataTemplate`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
+获取或设置窗体标题栏区域的标头模板（替换`Icon` 和 `Title` 的位置）。有关此属性的使用方式，请参考 [`示例2`](WindowX-zh-CN#示例2) 和 [`示例3`](WindowX-zh-CN#示例3)。  
+  
+### _HeaderAlignment_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.WindowXHeaderAlignment`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[Left]&nbsp;/&nbsp;Center&nbsp;/&nbsp;Stretch_  
+获取或设置标头模板在窗体标题栏区域的位置。`Left` 表示铺满标题栏区域的左侧（相对于右侧的按钮组），`Center` 表示在标题栏区域居中，`Stretch` 表示铺满整个标题栏区域（右侧按钮组将始终置顶）。  
+  
+### _ExtendControl_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{x:Null}_  
+获取或设置窗体标题栏区域的扩展控件。扩展控件将显示在按钮组（最小化、最大化、关闭）的左侧。  
+  
+### _MinimizeButtonStyle_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[MinimizeButtonStyle](WindowX-zh-CN#MinimizeButtonStyle)]_  
+获取或设置最小化按钮的样式。  
+   
+### _MaximizeButtonStyle_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[MaximizeButtonStyle](WindowX-zh-CN#MaximizeButtonStyle)]_  
+获取或设置最大化按钮的样式。  
+   
+### _CloseButtonStyle_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[CloseButtonStyle](WindowX-zh-CN#CloseButtonStyle)]_  
+获取或设置最小化按钮的样式。  
+   
+### _BackstageMinimizeButtonStyle_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `WindowXCaption.MinimizeButtonStyle`}_  
+获取或设置当窗体幕布层显示时，最小化按钮的样式。  
+   
+### _BackstageMaximizeButtonStyle_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `WindowXCaption.MaximizeButtonStyle`}_  
+获取或设置当窗体幕布层显示时，最大化按钮的样式。  
+   
+### _BackstageCloseButtonStyle_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `WindowXCaption.CloseButtonStyle`}_  
+获取或设置当窗体幕布层显示时，最小化按钮的样式。  
+   

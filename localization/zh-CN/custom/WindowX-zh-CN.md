@@ -1,0 +1,363 @@
+# WindowX 窗体X
+[返回目录](../index)  
+
+适用于:&nbsp;&nbsp; _`v2.2.12-alpha`_ 或更新的版本  
+
+
+## 概述
+
+类名:&nbsp;&nbsp;&nbsp;&nbsp;_`WindowX`_  
+命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.UI.Silver_  
+位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Controls/WindowX.cs_  
+继承自:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Window`_, _`System.ComponentModel.INotifyPropertyChanged`_  
+  
+提供一系列属性和方法, 用于扩展 _Window_ 控件的功能。  
+有关为窗体自定义标题栏的更多内容, 请参考 [_WindowXCaption_](../auxiliary/WindowXCaption) 辅助类。  
+
+[滚动至示例](#示例)
+
+***
+
+## 备注
+
+### 属性间的相互作用
+当 _`IsEnabled`_ 属性的值设为 _False_ 时,  _`Opacity`_ 的属性值将与 _`GlobalSettings.Setting.DisabledOpacity`_ 属性的值绑定（它的默认值为 _0.4_）。有关全局设置的更多内容, 请参考 _`GlobalSettings`_ 辅助类。  
+当 _`IsMaskVisible`_ 属性的值设为 _True_ 时,  _`DisableDragMove`_ 的属性值将被置为 _False_ 。  
+  
+### 自定义样式提示
+_`WindowX`_ 的 _`InteropOwnersMask`_ 属性默认为 _True_ , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
+_`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体无法拖拽改变大小。在Net40中, 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。  
+  
+***
+  
+## 依赖属性
+
+### _IsEscEnabled_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+获取或设置是否允许用户按下Esc键来关闭窗体。  
+  
+
+### _CanClose_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_True_  
+获取或设置是否允许当前窗体被用户关闭（包括强制关闭）。调用 _`Close()`_ 仍然可以正常关闭窗体。  
+  
+  
+### _DisableDragMove_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+获取或设置是否允许当前窗体被拖拽更改位置。  
+  
+  
+### _IsMaskVisible_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+获取或设置是否显示窗体遮罩。  
+  
+  
+### _MaskBrush_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_#B3FFFFFF_  
+获取或设置窗体遮罩的色彩画刷。  
+  
+  
+### _Overlayer_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
+获取或设置覆盖层的内容。覆盖层位于窗体遮罩之上。  
+  
+  
+### _IsOverlayerVisible_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+获取或设置是否显示覆盖层。  
+
+  
+### _Backstage_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
+获取或设置幕布层的内容。幕布层位于窗体内容与窗体遮罩之间。  
+  
+  
+### _IsOverlayerVisible_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+获取或设置是否显示幕布层。  
+
+  
+### _InteropOwnersMask_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_True_  
+获取或设置是否自动与 _`Owner`_ 窗体的遮罩层进行交互。若父窗体为 _`WindowX`_ 类型：窗体打开时自动打开父窗体的窗体遮罩；窗体关闭时, 若父窗体没有其他的子窗体, 则自动关闭父窗体的窗体遮罩。  
+
+***
+ 
+## 附加属性
+
+### _IsDragMoveArea_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+获取或设置是否将该控件标记为窗体拖拽区域的一部分。请注意, 如果没有为控件指定非 _Null_ 的背景色, 拖拽可能不会生效。  
+  
+***
+
+## 方法
+
+### _Minimize()_
+最小化当前窗体。  
+
+### _Maximize()_
+最大化当前窗体。  
+
+### _Normalmize()_
+正常化窗体大小。  
+
+### _MaximizeOrRestore()_
+最大化窗体（如果窗体状态为正常化）或正常化窗体（如果窗体状态为最大化）。  
+
+### _MinimizeOrRestore()_
+最小化窗体（如果窗体状态为正常化）或正常化窗体（如果窗体状态为最小化）。  
+
+### _NotifyOfPropertyChange([CallerMemberName] string propertyName = null)_
+通知属性发生了变化。仅在 _`DataContext`_ 为 _this_ 时可用。  
+
+### _NotifyOfPropertyChange<TProperty>(Expression<Func<TProperty>> property)_
+通知属性发生了变化。仅在 _`DataContext`_ 为 _this_ 时可用。  
+
+### _Set<T>(ref T identifer, T value, [CallerMemberName] string propertyName = null)_
+设置字段对应的属性值, 并通知属性发生了变化。仅在 _`DataContext`_ 为 _this_ 时可用。  
+
+***
+
+## 命令
+  
+### _MinimizeCommand_
+最小化命令。
+
+### _MaximizeCommand_
+最大化命令。
+
+### _CloseCommand_
+关闭命令。
+
+## 公开的资源键
+有关如何使用资源键的更多内容, 请参考[命名与约定]()。  
+一些无法从外部访问的属性已被隐去。  
+
+### _MinimizeButtonStyle_
+
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
+窗体X的最小化按钮样式。  
+
+```
+<Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
+       TargetType="Button">
+    <Setter Property="Background"
+            Value="Transparent" />
+    <Setter Property="pu:ButtonHelper.HoverBackground"
+            Value="#CCCCCC" />
+    <Setter Property="pu:ButtonHelper.HoverForeground"
+            Value="White" />
+    <Setter Property="VerticalAlignment"
+            Value="Top" />
+    <Setter Property="HorizontalAlignment"
+            Value="Right" />
+    <Setter Property="Foreground"
+            Value="{Binding Path=(pu:WindowXCaption.Foreground), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
+    <Setter Property="Height"
+            Value="{Binding Path=(pu:WindowXCaption.Height), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
+    <Setter Property="Width"
+            Value="{Binding Path=(pu:WindowXCaption.Height), Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=5,RelativeSource={RelativeSource AncestorType=pu:WindowX},Mode=OneWay}" />
+    <Setter Property="MaxHeight"
+            Value="35" />
+    <Setter Property="MaxWidth"
+            Value="40" />
+    <Setter Property="Padding"
+            Value="0" />
+    <Setter Property="FontFamily"
+            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
+    <Setter Property="FontSize"
+            Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+    <Setter Property="Content"
+            Value="&#xe92a;" />
+</Style>
+```
+
+### _MaximizeButtonStyle_
+
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
+窗体X的最大化按钮样式。  
+```
+<Style x:Key="{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
+       TargetType="Button">
+    <Setter Property="Background"
+            Value="Transparent" />
+    <Setter Property="pu:ButtonHelper.HoverBackground"
+            Value="#CCCCCC" />
+    <Setter Property="pu:ButtonHelper.HoverForeground"
+            Value="White" />
+    <Setter Property="VerticalAlignment"
+            Value="Top" />
+    <Setter Property="HorizontalAlignment"
+            Value="Right" />
+    <Setter Property="Foreground"
+            Value="{Binding Path=(pu:WindowXCaption.Foreground), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
+    <Setter Property="Height"
+            Value="{Binding Path=(pu:WindowXCaption.Height), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
+    <Setter Property="Width"
+            Value="{Binding Path=(pu:WindowXCaption.Height), Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=5,RelativeSource={RelativeSource AncestorType=pu:WindowX},Mode=OneWay}" />
+    <Setter Property="MaxHeight"
+            Value="35" />
+    <Setter Property="MaxWidth"
+            Value="40" />
+    <Setter Property="Padding"
+            Value="0" />
+    <Setter Property="FontFamily"
+            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
+    <Setter Property="FontSize"
+            Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+    <Setter Property="Content"
+            Value="&#xe92b;" />
+</Style>
+```
+
+### _MinimizeButtonStyle_
+
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=CloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
+窗体X的关闭按钮样式。  
+
+```
+<Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
+       TargetType="Button">
+    <Setter Property="Background"
+            Value="Transparent" />
+    <Setter Property="pu:ButtonHelper.HoverBackground"
+            Value="#D64343" />
+    <Setter Property="pu:ButtonHelper.HoverForeground"
+            Value="White" />
+    <Setter Property="VerticalAlignment"
+            Value="Top" />
+    <Setter Property="HorizontalAlignment"
+            Value="Right" />
+    <Setter Property="Foreground"
+            Value="{Binding Path=(pu:WindowXCaption.Foreground), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
+    <Setter Property="Height"
+            Value="{Binding Path=(pu:WindowXCaption.Height), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
+    <Setter Property="Width"
+            Value="{Binding Path=(pu:WindowXCaption.Height), Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=5,RelativeSource={RelativeSource AncestorType=pu:WindowX},Mode=OneWay}" />
+    <Setter Property="MaxHeight"
+            Value="35" />
+    <Setter Property="MaxWidth"
+            Value="40" />
+    <Setter Property="Padding"
+            Value="0" />
+    <Setter Property="FontFamily"
+            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
+    <Setter Property="FontSize"
+            Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+    <Setter Property="Content"
+            Value="&#xe92d;" />
+</Style>
+```
+
+## 示例
+后端 `FooWindow.xaml.cs` 中的基类也要从 _`Window`_ 更改为 _`Panuon.UI.Silver.WindowX`_。
+
+### 示例1
+![示例1](https://user-images.githubusercontent.com/23360265/126953471-8b601597-4d21-4fc1-8b62-a322e83e7852.png)
+
+```
+<pu:WindowX x:Class="WpfApplication.FooView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:local="clr-namespace:WpfApplication"
+            xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+            mc:Ignorable="d"
+            Title="FooView"
+            Height="250"
+            Width="400"
+            BorderThickness="1">
+    <Window.BorderBrush>
+        <LinearGradientBrush StartPoint="0,0"
+                             EndPoint="0,1">
+            <GradientStop Offset="0"
+                          Color="#6CBCEA" />
+            <GradientStop Offset="1"
+                          Color="#005869" />
+        </LinearGradientBrush>
+    </Window.BorderBrush>
+</pu:WindowX>
+```
+
+### 示例2
+![示例2](https://user-images.githubusercontent.com/23360265/126951142-5dfddc04-7c1e-454e-9d70-b6ab66263f27.png)
+
+```
+<pu:WindowX x:Class="WpfApplication.FooView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:local="clr-namespace:WpfApplication"
+            xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+            mc:Ignorable="d"
+            Title="FooView"
+            Height="350"
+            Width="500"
+            pu:WindowXCaption.Height="40"
+            pu:WindowXCaption.Buttons="Close">
+    <pu:WindowXCaption.HeaderTemplate>
+        <DataTemplate>
+            <StackPanel Orientation="Horizontal">
+                <Image Margin="10,0,0,0"
+                       Source="/Samples;component/Resources/Logo.png"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       Height="25" />
+            </StackPanel>
+        </DataTemplate>
+    </pu:WindowXCaption.HeaderTemplate>
+    <pu:WindowXCaption.ExtendControl>
+        <StackPanel Orientation="Horizontal">
+            <Button Width="40"
+                    Height="35"
+                    FontSize="18"
+                    Background="Transparent"
+                    pu:ButtonHelper.HoverBackground="#CCCCCC"
+                    pu:ButtonHelper.HoverForeground="#FFFFFF"
+                    VerticalAlignment="Top"
+                    FontFamily="{StaticResource PanuonIconFont}"
+                    Content="&#xe98f;" />
+            <pu:DropDown Width="40"
+                         Height="35"
+                         VerticalAlignment="Top"
+                         pu:ShadowHelper.BlurRadius="10"
+                         pu:ShadowHelper.ShadowDepth="3"
+                         pu:DropDownHelper.Placement="BottomLeft"
+                         pu:DropDownHelper.CornerRadius="5,1,5,5"
+                         pu:DropDownHelper.ClipDockSideShadow="False"
+                         StaysOpen="False">
+                <pu:DropDown.Content>
+                    <ToggleButton Background="Transparent"
+                                  pu:ToggleButtonHelper.HoverBackground="#CCCCCC"
+                                  pu:ToggleButtonHelper.HoverForeground="#FFFFFF"
+                                  pu:ToggleButtonHelper.CheckedBackground="#CCCCCC"
+                                  pu:ToggleButtonHelper.CheckedForeground="#FFFFFF"
+                                  IsChecked="{Binding IsOpen, RelativeSource={RelativeSource AncestorType=pu:DropDown}}"
+                                  Content="&#xe939;"
+                                  FontSize="18"
+                                  FontFamily="{StaticResource PanuonIconFont}" />
+                </pu:DropDown.Content>
+                <StackPanel Height="150"
+                            Width="120">
+                    
+                </StackPanel>
+            </pu:DropDown>
+        </StackPanel>
+    </pu:WindowXCaption.ExtendControl>
+    <Grid>
+    </Grid>
+</pu:WindowX>
+```
