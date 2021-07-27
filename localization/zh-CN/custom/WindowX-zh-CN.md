@@ -1,5 +1,5 @@
 # WindowX 窗体X
-[返回目录](../index)  
+[返回目录](Home-zh-CN)  
 
 适用于:&nbsp;&nbsp; _`v2.2.12-alpha`_ 或更新的版本  
 
@@ -12,7 +12,7 @@
 继承自:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Window`_, _`System.ComponentModel.INotifyPropertyChanged`_  
   
 提供一系列属性和方法, 用于扩展 _Window_ 控件的功能。  
-有关为窗体自定义标题栏的更多内容, 请参考 [_WindowXCaption_](../auxiliary/WindowXCaption) 辅助类。  
+有关为窗体自定义标题栏的更多内容, 请参考 [_WindowXCaption_](WindowXCaption-zh-CN) 辅助类。  
 
 [滚动至示例](#示例)
 
