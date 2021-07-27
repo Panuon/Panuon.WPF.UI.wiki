@@ -1,5 +1,5 @@
 # WindowXCaption 窗体X 标题栏辅助类
-[返回目录](../index)  
+[返回目录](Home-zh-CN)  
 
 版本跟踪:&nbsp;&nbsp; _`v2.2.12-alpha`_  
 
