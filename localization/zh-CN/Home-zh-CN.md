@@ -5,11 +5,11 @@
 
 
 ### 指南
-[快速开始](constraint/QuickStart.md)  
+[快速开始](QuickStart-zh-CN)  
 
 <!--  
 ### 原生控件
- [Button 按钮](/native/button.zh-CN.md)  
+ [Button 按钮](button-zh-CN)  
 -->
 
 ### 自定义控件
