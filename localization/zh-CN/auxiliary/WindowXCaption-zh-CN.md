@@ -23,7 +23,7 @@
   
 ### 自定义样式提示
 _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属性绑定。如果在后者上使用了渐变色色彩画刷或图像色彩画刷，建议将 _`WindowXCaption.Background`_ 附加属性设置为 `Transparent` 以获得更好的显示效果。   
-当_`WindowXCaption.Background`_ 附加属性的值设为 `Transparent` 或 `Null` 时, _`WindowXCaption.ShadowColor`_ 附加属性将失效，窗体标题栏不会具有阴影效果。  
+当 _`WindowXCaption.Background`_ 附加属性的值设为 `Transparent` 或 `Null` 时, _`WindowXCaption.ShadowColor`_ 附加属性将失效，窗体标题栏不会具有阴影效果。  
 如果在 _`WindowXCaption.HeaderTemplate`_ 附加属性的模板中添加了可以使用鼠标交互的控件（例如 _`Button`_ , _`TextBox`_ 等），必须在这些控件上添加 `pu:WindowX.IsDragMoveArea="False"` 附加属性。否则，鼠标可能无法点击到这些控件。 
   
 ***
