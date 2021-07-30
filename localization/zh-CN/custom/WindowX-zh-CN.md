@@ -367,7 +367,8 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ```
 
 ### 示例3
-![image](https://user-images.githubusercontent.com/23360265/127629416-6775dd58-463f-4d41-b7c6-9358f50fdf85.png)
+![image](https://user-images.githubusercontent.com/23360265/127633371-366dda79-934e-432c-9b2f-27ed23c63469.png)  
+  
 ```
 <pu:WindowX x:Class="WpfApplication.FooView"
             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -398,6 +399,45 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
                        HorizontalAlignment="Center"/>
         </DataTemplate>
     </pu:WindowXCaption.HeaderTemplate>
+    <pu:WindowXCaption.MinimizeButtonStyle>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXMinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+            <Setter Property="FontSize"
+                    Value="14" />
+            <Setter Property="Foreground"
+                    Value="#AAAAAA" />
+            <Setter Property="pu:ButtonHelper.HoverBackground"
+                    Value="{x:Null}" />
+            <Setter Property="pu:ButtonHelper.HoverForeground"
+                    Value="#FFFFFF" />
+        </Style>
+    </pu:WindowXCaption.MinimizeButtonStyle>
+    <pu:WindowXCaption.MaximizeButtonStyle>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXMaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+            <Setter Property="FontSize"
+                    Value="14" />
+            <Setter Property="Foreground"
+                    Value="#AAAAAA" />
+            <Setter Property="pu:ButtonHelper.HoverBackground"
+                    Value="{x:Null}" />
+            <Setter Property="pu:ButtonHelper.HoverForeground"
+                    Value="#FFFFFF" />
+        </Style>
+    </pu:WindowXCaption.MaximizeButtonStyle>
+    <pu:WindowXCaption.CloseButtonStyle>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXCloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+            <Setter Property="FontSize"
+                    Value="14" />
+            <Setter Property="Foreground"
+                    Value="#AAAAAA" />
+            <Setter Property="pu:ButtonHelper.HoverBackground"
+                    Value="{x:Null}" />
+            <Setter Property="pu:ButtonHelper.HoverForeground"
+                    Value="#FF4C4C" />
+        </Style>
+    </pu:WindowXCaption.CloseButtonStyle>
     <Grid>
 
     </Grid>
