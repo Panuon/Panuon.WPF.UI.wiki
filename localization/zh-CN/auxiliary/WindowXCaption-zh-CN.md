@@ -1,7 +1,7 @@
 # WindowXCaption 窗体X 标题栏辅助类
 [返回目录](Home-zh-CN)  
 
-版本跟踪:&nbsp;&nbsp; _`v2.2.12-alpha`_  
+适用于:&nbsp;&nbsp; _`v2.2.12-alpha`_ 或更新的版本  
 
 
 ## 概述
@@ -11,7 +11,7 @@
 位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Helpers/WindowXCaption.cs_  
 静态类  
   
-提供一系列属性和方法, 用于定义 [_Window_](WindowX-zh-CN) 控件的标题栏。  
+提供一系列属性和方法, 用于定义 [_Window_](WindowX-zh-CN) 控件的标题栏样式。  
 
 
 ***
@@ -36,8 +36,8 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 获取或设置窗体标题栏区域的显示高度。当该属性的值发生变化时，将同时改变 _`WindowChrome.WindowChrome.Height`_ 附加属性的值，这将影响标题栏可拖拽区域的高度。若将该值设为 `0`，标题栏将被隐藏。  
   
 ### _Padding_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `Background`}_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Thickness`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
 获取或设置窗体标题栏区域的内边距。  
   
 ### _Foreground_
@@ -55,11 +55,6 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{x:Null}_  
 获取或设置窗体标题栏区域的边框色彩画刷。  
   
-### _BorderBrush_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{x:Null}_  
-获取或设置窗体标题栏区域的边框色彩画刷。  
- 
 ### _BorderThickness_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Thickness`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
@@ -78,12 +73,17 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 ### _HeaderAlignment_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.WindowXHeaderAlignment`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[Left]&nbsp;/&nbsp;Center&nbsp;/&nbsp;Stretch_  
-获取或设置标头模板在窗体标题栏区域的位置。`Left` 表示铺满标题栏区域的左侧（相对于右侧的按钮组），`Center` 表示在标题栏区域居中，`Stretch` 表示铺满整个标题栏区域（右侧按钮组将始终置顶）。  
+获取或设置标头模板在窗体标题栏区域的位置。`Left` 表示铺满标题栏区域的左侧（相对于右侧的按钮组），`Center` 表示在标题栏区域居中，`Stretch` 表示铺满整个标题栏区域（右侧按钮组将置顶）。  
   
 ### _ExtendControl_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{x:Null}_  
 获取或设置窗体标题栏区域的扩展控件。扩展控件将显示在按钮组（最小化、最大化、关闭）的左侧。  
+  
+### _Buttons_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.CaptionButtons`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[All]&nbsp;/&nbsp;Close&nbsp;/&nbsp;MinimizeClose&nbsp;/&nbsp;MaximizeClose&nbsp;/&nbsp;None_  
+获取或设置窗体标题栏区域中显示的按钮组。`All` 表示显示所有的按钮（最大化、最小化、关闭），`Close` 表示只显示关闭按钮，`MinimizeClose` 表示只显示最小化和关闭按钮，`MaximizeClose` 表示只显示最大化和关闭按钮，`None` 表示全部隐藏。  
   
 ### _MinimizeButtonStyle_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  

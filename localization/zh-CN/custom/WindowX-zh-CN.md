@@ -27,6 +27,7 @@
 ### 自定义样式提示
 _`WindowX`_ 的 _`InteropOwnersMask`_ 属性默认为 _True_ , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
 _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体无法拖拽改变大小。在Net40中, 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。  
+在使用 _`WindowX`_ 时，你的页面后端 `.xaml.cs` 中的窗体继承基类也要从 _`Window`_ 更改为 _`Panuon.UI.Silver.WindowX`_。否则将引发编译失败。  
   
 ***
   
@@ -148,6 +149,8 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ### _MinimizeButtonStyle_
 
 资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
+`在2.2.12-alpha之前，此资源键的名称为 _WindowXMinimizeButtonStyle_ 。  `  
+
 窗体X的最小化按钮样式。  
 
 ```
@@ -188,6 +191,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
 窗体X的最大化按钮样式。  
+`在2.2.12-alpha之前，此资源键的名称为 _WindowXMaximizeButtonStyle_ 。  `  
 ```
 <Style x:Key="{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
        TargetType="Button">
@@ -226,6 +230,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=CloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
 窗体X的关闭按钮样式。  
+`在2.2.12-alpha之前，此资源键的名称为 _WindowXCloseButtonStyle_ 。  `  
 
 ```
 <Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
@@ -262,7 +267,6 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ```
 
 ## 示例
-后端 `FooWindow.xaml.cs` 中的基类也要从 _`Window`_ 更改为 _`Panuon.UI.Silver.WindowX`_。
 
 ### 示例1
 ![示例1](https://user-images.githubusercontent.com/23360265/126953471-8b601597-4d21-4fc1-8b62-a322e83e7852.png)
@@ -358,6 +362,44 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
         </StackPanel>
     </pu:WindowXCaption.ExtendControl>
     <Grid>
+    </Grid>
+</pu:WindowX>
+```
+
+### 示例3
+![image](https://user-images.githubusercontent.com/23360265/127629416-6775dd58-463f-4d41-b7c6-9358f50fdf85.png)
+```
+<pu:WindowX x:Class="WpfApplication.FooView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:local="clr-namespace:WpfApplication"
+            xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+            mc:Ignorable="d"
+            Title="FooView"
+            Height="350"
+            Width="500"
+            Background="#1E1E1E"
+            Foreground="#FFFFFF"
+            BorderBrush="#2E2E2E"
+            BorderThickness="1"
+            pu:WindowXCaption.BorderBrush="#3E3E3E"
+            pu:WindowXCaption.BorderThickness="0,0,0,1"
+            pu:WindowXCaption.HeaderAlignment="Center"
+            pu:WindowXCaption.Background="#2A2A2A"
+            pu:WindowXCaption.ShadowColor="#7E8E8E"
+            pu:ShadowHelper.BlurRadius="15"
+            pu:ShadowHelper.ShadowDepth="2">
+    <pu:WindowXCaption.HeaderTemplate>
+        <DataTemplate>
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=pu:WindowX}}" 
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"/>
+        </DataTemplate>
+    </pu:WindowXCaption.HeaderTemplate>
+    <Grid>
+
     </Grid>
 </pu:WindowX>
 ```
