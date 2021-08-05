@@ -22,7 +22,7 @@
 
 ### 属性间的相互作用
 当 _`IsEnabled`_ 属性的值设为 _False_ 时,  _`Opacity`_ 的属性值将与 _`GlobalSettings.Setting.DisabledOpacity`_ 属性的值绑定（它的默认值为 _0.4_）。有关全局设置的更多内容, 请参考 _`GlobalSettings`_ 辅助类。  
-当 _`IsMaskVisible`_ 属性的值设为 _True_ 时,  _`DisableDragMove`_ 的属性值将被置为 _False_ 。  
+当 _`IsMaskVisible`_ 属性的值设为 _True_ 时,  _`DisableDragMove`_ 的属性值将被置为 _True_ 。  
   
 ### 自定义样式提示
 _`WindowX`_ 的 _`InteropOwnersMask`_ 属性默认为 _True_ , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
