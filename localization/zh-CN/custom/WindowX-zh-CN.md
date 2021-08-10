@@ -96,8 +96,8 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ### _Effect_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.WindowXEffect`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`Null`  
-获取或设置窗体X的特效（仅对WindowX控件生效）。较早的Windows版本可能不支持使用此特效。  
-该属性自v2.2.12-alpha以上可用。  
+获取或设置窗体X的特效（可用的特效仅对WindowX控件生效，不支持其他控件）。较早的Windows版本可能不支持使用特效。  
+`该属性自v2.2.12-alpha以上可用。`  
 
 #### Aero 玻璃特效
 ```
