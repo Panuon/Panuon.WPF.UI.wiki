@@ -35,7 +35,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 ### _IsEscEnabled_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`False`  
 获取或设置是否允许用户按下Esc键来关闭窗体。  
   
 
@@ -47,25 +47,25 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
   
 ### _DisableDragMove_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`False`  
 获取或设置是否允许当前窗体被拖拽更改位置。  
   
   
 ### _IsMaskVisible_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`False`  
 获取或设置是否显示窗体遮罩。  
   
   
 ### _MaskBrush_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_#B3FFFFFF_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`#B3FFFFFF`  
 获取或设置窗体遮罩的色彩画刷。  
   
   
 ### _Overlayer_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
 获取或设置覆盖层的内容。覆盖层位于窗体遮罩之上。  
   
   
@@ -77,20 +77,45 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
   
 ### _Backstage_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
 获取或设置幕布层的内容。幕布层位于窗体内容与窗体遮罩之间。  
   
   
 ### _IsOverlayerVisible_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_False_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`False`  
 获取或设置是否显示幕布层。  
 
   
 ### _InteropOwnersMask_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_True_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`True`  
 获取或设置是否自动与 _`Owner`_ 窗体的遮罩层进行交互。若父窗体为 _`WindowX`_ 类型：窗体打开时自动打开父窗体的窗体遮罩；窗体关闭时, 若父窗体没有其他的子窗体, 则自动关闭父窗体的窗体遮罩。  
+
+
+### _Effect_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.WindowXEffect`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`Null`  
+获取或设置窗体X的特效（仅对WindowX控件生效）。较早的Windows版本可能不支持使用此特效。  
+该属性自v2.2.12-alpha以上可用。  
+
+#### Aero 玻璃特效
+```
+<pu:WindowX.Effect>
+    <pu:AeroWindowXEffect Background="#66FFFFFF" />
+</pu:WindowX.Effect>
+```
+![image](https://user-images.githubusercontent.com/23360265/128792061-4547fe87-1f4e-4959-bbcb-f1a1fe027f99.png)  
+
+#### Acrylic 亚克力特效
+请注意，由于系统原因，在Windows 10 1903以上的版本中，启用此特效并拖拽、缩放窗体会造成显著延迟与卡顿。  
+
+```
+<pu:WindowX.Effect>
+    <pu:AcrylicWindowXEffect AccentColor="#66FFFFFF" />
+</pu:WindowX.Effect>
+```
+![image](https://user-images.githubusercontent.com/23360265/128792643-a7c2b863-07ab-4077-a548-1cbfe88cad96.png)
 
 ***
  
