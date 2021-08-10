@@ -22,11 +22,11 @@
 
 ### 属性间的相互作用
 当 _`IsEnabled`_ 属性的值设为 _False_ 时,  _`Opacity`_ 的属性值将与 _`GlobalSettings.Setting.DisabledOpacity`_ 属性的值绑定（它的默认值为 _0.4_）。有关全局设置的更多内容, 请参考 _`GlobalSettings`_ 辅助类。  
-当 _`IsMaskVisible`_ 属性的值设为 _True_ 时,  _`DisableDragMove`_ 的属性值将被置为 _False_ 。  
+当 _`IsMaskVisible`_ 属性的值设为 _True_ 时,  _`DisableDragMove`_ 的属性值将被置为 _True_ 。  
   
 ### 自定义样式提示
-_`WindowX`_ 的 _`InteropOwnersMask`_ 属性默认为 _True_ , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
-_`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体无法拖拽改变大小。在Net40中, 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。  
+_`InteropOwnersMask`_ 属性默认为 _True_ , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
+_`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体失去阴影效果。在Net40中修改 _`WindowChrome.WindowChrome`_ , 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。  
 在使用 _`WindowX`_ 时，你的页面后端 `.xaml.cs` 中的窗体继承基类也要从 _`Window`_ 更改为 _`Panuon.UI.Silver.WindowX`_。否则将引发编译失败。  
   
 ***
@@ -392,7 +392,8 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ```
 
 ### 示例3
-![image](https://user-images.githubusercontent.com/23360265/127629416-6775dd58-463f-4d41-b7c6-9358f50fdf85.png)
+![image](https://user-images.githubusercontent.com/23360265/127633371-366dda79-934e-432c-9b2f-27ed23c63469.png)  
+  
 ```
 <pu:WindowX x:Class="WpfApplication.FooView"
             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -423,6 +424,45 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
                        HorizontalAlignment="Center"/>
         </DataTemplate>
     </pu:WindowXCaption.HeaderTemplate>
+    <pu:WindowXCaption.MinimizeButtonStyle>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXMinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+            <Setter Property="FontSize"
+                    Value="14" />
+            <Setter Property="Foreground"
+                    Value="#AAAAAA" />
+            <Setter Property="pu:ButtonHelper.HoverBackground"
+                    Value="{x:Null}" />
+            <Setter Property="pu:ButtonHelper.HoverForeground"
+                    Value="#FFFFFF" />
+        </Style>
+    </pu:WindowXCaption.MinimizeButtonStyle>
+    <pu:WindowXCaption.MaximizeButtonStyle>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXMaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+            <Setter Property="FontSize"
+                    Value="14" />
+            <Setter Property="Foreground"
+                    Value="#AAAAAA" />
+            <Setter Property="pu:ButtonHelper.HoverBackground"
+                    Value="{x:Null}" />
+            <Setter Property="pu:ButtonHelper.HoverForeground"
+                    Value="#FFFFFF" />
+        </Style>
+    </pu:WindowXCaption.MaximizeButtonStyle>
+    <pu:WindowXCaption.CloseButtonStyle>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXCloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+            <Setter Property="FontSize"
+                    Value="14" />
+            <Setter Property="Foreground"
+                    Value="#AAAAAA" />
+            <Setter Property="pu:ButtonHelper.HoverBackground"
+                    Value="{x:Null}" />
+            <Setter Property="pu:ButtonHelper.HoverForeground"
+                    Value="#FF4C4C" />
+        </Style>
+    </pu:WindowXCaption.CloseButtonStyle>
     <Grid>
 
     </Grid>
