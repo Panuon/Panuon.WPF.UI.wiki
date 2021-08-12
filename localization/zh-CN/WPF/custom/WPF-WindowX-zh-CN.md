@@ -1,5 +1,5 @@
 # WindowX 窗体X
-[返回目录](Home-zh-CN)  
+[返回目录](WPF-Home-zh-CN)  
 
 适用于:&nbsp;&nbsp; _`v2.2.12-alpha`_ 或更新的版本  
 
@@ -12,7 +12,7 @@
 继承自:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Window`_, _`System.ComponentModel.INotifyPropertyChanged`_  
   
 提供一系列属性和方法, 用于扩展 _Window_ 控件的功能。  
-有关为窗体自定义标题栏的更多内容, 请参考 [_WindowXCaption_](WindowXCaption-zh-CN) 辅助类。  
+有关为窗体自定义标题栏的更多内容, 请参考 [_WindowXCaption_](WPF-WindowXCaption-zh-CN) 辅助类。  
 
 [滚动至示例](#示例)
 
@@ -21,11 +21,11 @@
 ## 备注
 
 ### 属性间的相互作用
-当 _`IsEnabled`_ 属性的值设为 _False_ 时,  _`Opacity`_ 的属性值将与 _`GlobalSettings.Setting.DisabledOpacity`_ 属性的值绑定（它的默认值为 _0.4_）。有关全局设置的更多内容, 请参考 _`GlobalSettings`_ 辅助类。  
-当 _`IsMaskVisible`_ 属性的值设为 _True_ 时,  _`DisableDragMove`_ 的属性值将被置为 _True_ 。  
+当 _`IsEnabled`_ 属性的值设为 _False_ 时,  _`Opacity`_ 的属性值将与 _`GlobalSettings.Setting.DisabledOpacity`_ 属性的值绑定（它的默认值为 `0.4`）。有关全局设置的更多内容, 请参考 _`GlobalSettings`_ 辅助类。  
+当 _`IsMaskVisible`_ 属性的值设为 `True` 时,  _`DisableDragMove`_ 的属性值将被置为 `True` 。  
   
 ### 自定义样式提示
-_`InteropOwnersMask`_ 属性默认为 _True_ , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
+_`InteropOwnersMask`_ 属性的默认值为 `True` , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
 _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体失去阴影效果。在Net40中修改 _`WindowChrome.WindowChrome`_ , 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。  
 在使用 _`WindowX`_ 时，你的页面后端 `.xaml.cs` 中的窗体继承基类也要从 _`Window`_ 更改为 _`Panuon.UI.Silver.WindowX`_。否则将引发编译失败。  
   
@@ -146,13 +146,13 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 最小化窗体（如果窗体状态为正常化）或正常化窗体（如果窗体状态为最小化）。  
 
 ### _NotifyOfPropertyChange([CallerMemberName] string propertyName = null)_
-通知属性发生了变化。仅在 _`DataContext`_ 为 _this_ 时可用。  
+通知属性发生了变化。仅在 _`DataContext = this`_ 时可用。  
 
 ### _NotifyOfPropertyChange<TProperty>(Expression<Func<TProperty>> property)_
-通知属性发生了变化。仅在 _`DataContext`_ 为 _this_ 时可用。  
+通知属性发生了变化。仅在 _`DataContext = this`_ 时可用。  
 
 ### _Set<T>(ref T identifer, T value, [CallerMemberName] string propertyName = null)_
-设置字段对应的属性值, 并通知属性发生了变化。仅在 _`DataContext`_ 为 _this_ 时可用。  
+设置字段对应的属性值, 并通知属性发生了变化。仅在 _`DataContext = this`_ 时可用。  
 
 ***
 
@@ -174,7 +174,8 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ### _MinimizeButtonStyle_
 
 资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
-`在2.2.12-alpha之前，此资源键的名称为 _WindowXMinimizeButtonStyle_ 。  `  
+
+`在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXMinimizeButtonStyle`_ 。  
 
 窗体X的最小化按钮样式。  
 
@@ -216,7 +217,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
 窗体X的最大化按钮样式。  
-`在2.2.12-alpha之前，此资源键的名称为 _WindowXMaximizeButtonStyle_ 。  `  
+`在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXMaximizeButtonStyle`_ 。  
 ```
 <Style x:Key="{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
        TargetType="Button">
@@ -255,7 +256,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=CloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
 窗体X的关闭按钮样式。  
-`在2.2.12-alpha之前，此资源键的名称为 _WindowXCloseButtonStyle_ 。  `  
+`在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXCloseButtonStyle`_ 。    
 
 ```
 <Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
@@ -392,7 +393,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ```
 
 ### 示例3
-![image](https://user-images.githubusercontent.com/23360265/127633371-366dda79-934e-432c-9b2f-27ed23c63469.png)  
+![image](https://user-images.githubusercontent.com/23360265/128981720-709ed8a2-a056-4662-94b4-1c5c863b5c62.png)  
   
 ```
 <pu:WindowX x:Class="WpfApplication.FooView"
@@ -426,37 +427,31 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.HeaderTemplate>
     <pu:WindowXCaption.MinimizeButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXMinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
             <Setter Property="FontSize"
                     Value="14" />
-            <Setter Property="Foreground"
-                    Value="#AAAAAA" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
                     Value="{x:Null}" />
             <Setter Property="pu:ButtonHelper.HoverForeground"
-                    Value="#FFFFFF" />
+                    Value="#AAAAAA" />
         </Style>
     </pu:WindowXCaption.MinimizeButtonStyle>
     <pu:WindowXCaption.MaximizeButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXMaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
             <Setter Property="FontSize"
                     Value="14" />
-            <Setter Property="Foreground"
-                    Value="#AAAAAA" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
                     Value="{x:Null}" />
             <Setter Property="pu:ButtonHelper.HoverForeground"
-                    Value="#FFFFFF" />
+                    Value="#AAAAAA" />
         </Style>
     </pu:WindowXCaption.MaximizeButtonStyle>
     <pu:WindowXCaption.CloseButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXCloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+               BasedOn="{StaticResource {ComponentResourceKey ResourceId=CloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
             <Setter Property="FontSize"
                     Value="14" />
-            <Setter Property="Foreground"
-                    Value="#AAAAAA" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
                     Value="{x:Null}" />
             <Setter Property="pu:ButtonHelper.HoverForeground"
