@@ -42,7 +42,7 @@ _`BorderThickness`_ 属性的默认值为 `0,0,0,0` 。
 
 ### _IconPlacement_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.IconPlacement`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[Left]&nbsp;/&nbsp;Top&nbsp;/&nbsp;Right&nbsp;/&nbsp;Bottom_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`Left`]&nbsp;/&nbsp;`Top`&nbsp;/&nbsp;`Right`&nbsp;/&nbsp;`Bottom`_  
 获取或设置图标相对于内容的位置。`Left` 表示显示在内容的左侧，`Top` 表示显示在内容的上方，`Right` 表示显示在内容的右侧，`Bottom` 表示显示在内容的下方。  
   
   
@@ -61,7 +61,7 @@ _`BorderThickness`_ 属性的默认值为 `0,0,0,0` 。
   
 ### _PendingSpinnerStyle_  
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[PendingSpinnerStyle](#PendingSpinnerStyle)]_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`[见资源键[PendingSpinnerStyle](#PendingSpinnerStyle)]`  
 获取或设置按钮处于等待状态时，显示的 _`Spinner`_ 控件的样式。有关此属性的使用方式，请参考 [`示例2`](#示例2)。  
   
   
@@ -73,7 +73,7 @@ _`BorderThickness`_ 属性的默认值为 `0,0,0,0` 。
   
 ### _ClickEffect_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.ClickEffect`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[None]&nbsp;/&nbsp;Sink&nbsp;/&nbsp;Shake_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`None`]&nbsp;/&nbsp;`Sink`&nbsp;/&nbsp;`Shake`  
 获取或设置按钮的点击特效。`None` 表示没有点击特效，`Sink` 表示点击时下沉，`Shake` 表示点击时抖动。  
   
   
