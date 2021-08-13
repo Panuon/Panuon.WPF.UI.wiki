@@ -64,7 +64,7 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 ### _ShadowColor_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Media.Color ?`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
-获取或设置窗体标题栏区域的边框色彩画刷。  
+获取或设置窗体标题栏区域的阴影颜色。若要更改阴影的模糊半径、深度等属性，请参考 _`ShadowHelper`_ 辅助类。  
   
 ### _HeaderTemplate_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.DataTemplate`_  
