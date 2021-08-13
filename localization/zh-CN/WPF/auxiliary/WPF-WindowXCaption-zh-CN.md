@@ -33,86 +33,86 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 
 ### _Height_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Double`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_35.0_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`35.0`  
 获取或设置窗体标题栏区域的显示高度。当该属性的值发生变化时，将同时改变 _`WindowChrome.WindowChrome.Height`_ 附加属性的值，这将影响标题栏可拖拽区域的高度。若将该值设为 `0`，标题栏将被隐藏。  
   
 ### _Padding_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Thickness`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`0,0,0,0`  
 获取或设置窗体标题栏区域的内边距。  
   
 ### _Foreground_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `Foreground`}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Binding Foreground}`  
 获取或设置窗体标题栏区域的前景色彩画刷。  
   
 ### _Background_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `Background`}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Binding Background}`  
 获取或设置窗体标题栏区域的背景色彩画刷。  
  
 ### _BorderBrush_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{x:Null}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`Null`  
 获取或设置窗体标题栏区域的边框色彩画刷。  
   
 ### _BorderThickness_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Thickness`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`0,0,0,0`  
 获取或设置窗体标题栏区域的边框色彩画刷。  
  
 ### _ShadowColor_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Media.Color ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`Null`  
 获取或设置窗体标题栏区域的阴影颜色。若要更改阴影的模糊半径、深度等属性，请参考 _`ShadowHelper`_ 辅助类。  
   
 ### _HeaderTemplate_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.DataTemplate`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_0,0,0,0_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;  
 获取或设置窗体标题栏区域的标头模板（替换`Icon` 和 `Title` 的位置）。有关此属性的使用方式，请参考 [`示例2`](WindowX-zh-CN#示例2) 和 [`示例3`](WindowX-zh-CN#示例3)。  
   
 ### _HeaderAlignment_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.WindowXHeaderAlignment`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[Left]&nbsp;/&nbsp;Center&nbsp;/&nbsp;Stretch_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`Left`]&nbsp;/&nbsp;`Center`&nbsp;/&nbsp;`Stretch`  
 获取或设置标头模板在窗体标题栏区域的位置。`Left` 表示铺满标题栏区域的左侧（相对于右侧的按钮组），`Center` 表示在标题栏区域居中，`Stretch` 表示铺满整个标题栏区域（右侧按钮组将置顶）。  
   
 ### _ExtendControl_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{x:Null}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`Null`  
 获取或设置窗体标题栏区域的扩展控件。扩展控件将显示在按钮组（最小化、最大化、关闭）的左侧。  
   
 ### _Buttons_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.CaptionButtons`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[All]&nbsp;/&nbsp;Close&nbsp;/&nbsp;MinimizeClose&nbsp;/&nbsp;MaximizeClose&nbsp;/&nbsp;None_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`All`]&nbsp;/&nbsp;`Close`&nbsp;/&nbsp;`MinimizeClose`&nbsp;/&nbsp;`MaximizeClose`&nbsp;/&nbsp;`None`_  
 获取或设置窗体标题栏区域中显示的按钮组。`All` 表示显示所有的按钮（最大化、最小化、关闭），`Close` 表示只显示关闭按钮，`MinimizeClose` 表示只显示最小化和关闭按钮，`MaximizeClose` 表示只显示最大化和关闭按钮，`None` 表示全部隐藏。  
   
 ### _MinimizeButtonStyle_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[MinimizeButtonStyle](WindowX-zh-CN#MinimizeButtonStyle)]_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`[见资源键[MinimizeButtonStyle](WindowX-zh-CN#MinimizeButtonStyle)]`  
 获取或设置最小化按钮的样式。  
    
 ### _MaximizeButtonStyle_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[MaximizeButtonStyle](WindowX-zh-CN#MaximizeButtonStyle)]_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`[见资源键[MaximizeButtonStyle](WindowX-zh-CN#MaximizeButtonStyle)]`  
 获取或设置最大化按钮的样式。  
    
 ### _CloseButtonStyle_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[CloseButtonStyle](WindowX-zh-CN#CloseButtonStyle)]_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`[见资源键[CloseButtonStyle](WindowX-zh-CN#CloseButtonStyle)]`  
 获取或设置最小化按钮的样式。  
    
 ### _BackstageMinimizeButtonStyle_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `WindowXCaption.MinimizeButtonStyle`}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Binding WindowXCaption.MinimizeButtonStyle}`  
 获取或设置当窗体幕布层显示时，最小化按钮的样式。  
    
 ### _BackstageMaximizeButtonStyle_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `WindowXCaption.MaximizeButtonStyle`}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Binding WindowXCaption.MaximizeButtonStyle}`  
 获取或设置当窗体幕布层显示时，最大化按钮的样式。  
    
 ### _BackstageCloseButtonStyle_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Binding `WindowXCaption.CloseButtonStyle`}_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Binding WindowXCaption.CloseButtonStyle}`  
 获取或设置当窗体幕布层显示时，最小化按钮的样式。  
    
