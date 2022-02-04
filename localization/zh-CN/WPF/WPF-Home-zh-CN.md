@@ -1,18 +1,21 @@
 # Panuon.UI.Silver 2.2使用手册
-版本跟踪: _`v2.2.17-beta`_  
+版本跟踪: _`v2.2.17-alpha`_  
   
 ***
   
 ## 目录
 
 ### 声明  
-Panuon.UI.Silver（以下简称“本开源项目”）采用MIT开源许可证。在用于商业用途的软件开发时，不需要向本开源项目的开发者（`Panuon开源组织`）提前声明或付费。通过本开源项目编写的软件说明或代码中，不强制要求附带本开源项目的许可声明或变更说明。  
+Panuon.UI.Silver（以下简称“本开源项目”）采用MIT开源许可证。在用于商业用途的软件开发时，不需要向本开源项目的开发者（`Panuon开源组织`）提交报告或付费。通过本开源项目编写的软件说明或代码中，也不强制要求附带本开源项目的使用声明或变更说明。  
   
 `Panuon开源组织`不对本开源项目的可靠性和稳定性保有任何承诺，也不对本开源项目承担任何的责任。在非法用途上使用本开源项目、或是因为本开源项目中的漏洞或其他问题而产生的任何损失，由开发者或企业自行承担。  
+  
+使用Panuon.UI.Silver进行软件开发，即代表你同意MIT许可协议中的所有内容。  
 
 ### 指南
 [快速开始](WPF-QuickStart-zh-CN)  
 [命名与约定](WPF-Contract-zh-CN)  
+[发布日志](WPF-Release-zh-CN)  
 
 ### 原生控件
  [Button 按钮](WPF-Button-zh-CN)  
@@ -20,6 +23,7 @@ Panuon.UI.Silver（以下简称“本开源项目”）采用MIT开源许可证�
  [TextBox 输入框](WPF-TextBox-zh-CN)  
  [ToggleButton 按钮](WPF-ToggleButton-zh-CN)  
  [PasswordBox 密码输入框](WPF-PasswordBox-zh-CN)  
+ 
 ### 自定义控件
 [WindowX 窗体X](WPF-WindowX-zh-CN)  
   

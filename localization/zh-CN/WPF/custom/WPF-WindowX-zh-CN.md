@@ -1,7 +1,7 @@
 # WindowX 窗体X
 [返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.12-alpha`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
 
 
 ## 概述
@@ -12,7 +12,8 @@
 继承自:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Window`_, _`System.ComponentModel.INotifyPropertyChanged`_  
   
 提供一系列属性和方法, 用于扩展 _Window_ 控件的功能。  
-有关为窗体自定义标题栏的更多内容, 请参考 [_WindowXCaption_](WPF-WindowXCaption-zh-CN) 辅助类。  
+有关为窗体自定义标题栏的更多内容, 请参考 [_WindowXCaption_](WPF-WindowXCaption-zh-CN) 标题栏辅助类。  
+有关为窗体提供模态按钮的更多内容，请参考 [_WindowXModalDialog_](WPF-WindowXModalDialog-zh-CN) 模态对话框辅助类。  
 
 [滚动至示例](#示例)
 
@@ -23,7 +24,8 @@
 ### 属性间的相互作用
 当 _`IsEnabled`_ 属性的值设为 _False_ 时,  _`Opacity`_ 的属性值将与 _`GlobalSettings.Setting.DisabledOpacity`_ 属性的值绑定（它的默认值为 `0.4`）。有关全局设置的更多内容, 请参考 _`GlobalSettings`_ 辅助类。  
 当 _`IsMaskVisible`_ 属性的值设为 `True` 时,  _`DisableDragMove`_ 的属性值将被置为 `True` 。  
-  
+当 _`IsFullScreen`_ 属性的值设为 `True` 时,  _`WindowStyle`_ 的属性值将被置为 `None` 。  
+
 ### 自定义样式提示
 _`InteropOwnersMask`_ 属性的默认值为 `True` , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
 _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体失去阴影，或失去拖拽调整窗体大小的功能。在Net40中修改 _`WindowChrome.WindowChrome`_ , 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。要查看设置圆角后的效果，参见[示例4](#示例4)。  
@@ -38,7 +40,19 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`False`  
 获取或设置是否允许用户按下Esc键来关闭窗体。  
   
-
+  
+### _IsFullScreen_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`False`  
+获取或设置是否进入全屏模式。  
+  
+  
+### _IsF11Enabled_
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;`False`  
+获取或设置是否允许用户按下F11键来切换全屏模式。  
+  
+  
 ### _CanClose_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;_True_  
@@ -155,146 +169,6 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 设置字段对应的属性值, 并通知属性发生了变化。仅在 _`DataContext = this`_ 时可用。  
 
 ***
-
-## 命令
-  
-### _MinimizeCommand_
-最小化命令。
-
-### _MaximizeCommand_
-最大化命令。
-
-### _CloseCommand_
-关闭命令。
-
-## 公开的资源键
-有关如何使用资源键的更多内容, 请参考[命名与约定]()。  
-一些无法从外部访问的属性已被隐去。  
-
-### _MinimizeButtonStyle_
-
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:WindowXCaption.MinimizeButtonStyle}_  
-`在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXMinimizeButtonStyle`_ 。  
-窗体X的最小化按钮样式。  
-
-```
-<Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}"
-       TargetType="Button"
-       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyle}}">
-    <Setter Property="Background"
-            Value="Transparent" />
-    <Setter Property="pu:ButtonHelper.HoverBackground"
-            Value="#CCCCCC" />
-    <Setter Property="pu:ButtonHelper.HoverForeground"
-            Value="White" />
-    <Setter Property="VerticalAlignment"
-            Value="Top" />
-    <Setter Property="HorizontalAlignment"
-            Value="Right" />
-    <Setter Property="Foreground"
-            Value="{Binding Path=(pu:WindowXCaption.Foreground), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
-    <Setter Property="Height"
-            Value="{Binding Path=(pu:WindowXCaption.Height), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
-    <Setter Property="Width"
-            Value="{Binding Path=(pu:WindowXCaption.Height), Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=5,RelativeSource={RelativeSource AncestorType=pu:WindowX},Mode=OneWay}" />
-    <Setter Property="MaxHeight"
-            Value="35" />
-    <Setter Property="MaxWidth"
-            Value="40" />
-    <Setter Property="Padding"
-            Value="0" />
-    <Setter Property="FontFamily"
-            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
-    <Setter Property="FontSize"
-            Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
-    <Setter Property="Content"
-            Value="&#xe92a;" />
-</Style>
-```
-
-### _MaximizeButtonStyle_
-
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:WindowXCaption.MaximizeButtonStyle}_  
-窗体X的最大化按钮样式。  
-`在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXMaximizeButtonStyle`_ 。  
-```
-<Style x:Key="{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}"
-       TargetType="Button"
-       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyle}}">
-    <Setter Property="Background"
-            Value="Transparent" />
-    <Setter Property="pu:ButtonHelper.HoverBackground"
-            Value="#CCCCCC" />
-    <Setter Property="pu:ButtonHelper.HoverForeground"
-            Value="White" />
-    <Setter Property="VerticalAlignment"
-            Value="Top" />
-    <Setter Property="HorizontalAlignment"
-            Value="Right" />
-    <Setter Property="Foreground"
-            Value="{Binding Path=(pu:WindowXCaption.Foreground), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
-    <Setter Property="Height"
-            Value="{Binding Path=(pu:WindowXCaption.Height), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
-    <Setter Property="Width"
-            Value="{Binding Path=(pu:WindowXCaption.Height), Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=5,RelativeSource={RelativeSource AncestorType=pu:WindowX},Mode=OneWay}" />
-    <Setter Property="MaxHeight"
-            Value="35" />
-    <Setter Property="MaxWidth"
-            Value="40" />
-    <Setter Property="Padding"
-            Value="0" />
-    <Setter Property="FontFamily"
-            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
-    <Setter Property="FontSize"
-            Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
-    <Setter Property="Content"
-            Value="&#xe92b;" />
-</Style>
-```
-
-### _MinimizeButtonStyle_
-
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=CloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:WindowXCaption.CloseButtonStyle}_  
-窗体X的关闭按钮样式。  
-`在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXCloseButtonStyle`_ 。    
-
-```
-<Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}"
-       TargetType="Button"
-       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyle}}">
-    <Setter Property="Background"
-            Value="Transparent" />
-    <Setter Property="pu:ButtonHelper.HoverBackground"
-            Value="#D64343" />
-    <Setter Property="pu:ButtonHelper.HoverForeground"
-            Value="White" />
-    <Setter Property="VerticalAlignment"
-            Value="Top" />
-    <Setter Property="HorizontalAlignment"
-            Value="Right" />
-    <Setter Property="Foreground"
-            Value="{Binding Path=(pu:WindowXCaption.Foreground), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
-    <Setter Property="Height"
-            Value="{Binding Path=(pu:WindowXCaption.Height), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
-    <Setter Property="Width"
-            Value="{Binding Path=(pu:WindowXCaption.Height), Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=5,RelativeSource={RelativeSource AncestorType=pu:WindowX},Mode=OneWay}" />
-    <Setter Property="MaxHeight"
-            Value="35" />
-    <Setter Property="MaxWidth"
-            Value="40" />
-    <Setter Property="Padding"
-            Value="0" />
-    <Setter Property="FontFamily"
-            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
-    <Setter Property="FontSize"
-            Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
-    <Setter Property="Content"
-            Value="&#xe92d;" />
-</Style>
-```
 
 ## 示例
 
@@ -493,3 +367,6 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </Grid>
 </pu:WindowX>
 ```
+
+  
+***

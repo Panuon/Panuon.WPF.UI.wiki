@@ -1,7 +1,7 @@
 # WindowXCaption 窗体X标题栏辅助类
-[返回目录](Home-zh-CN)  
+[返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.17-beta`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
 
 
 ## 概述

@@ -1,7 +1,7 @@
 # 命名与约定
-[返回目录](Home-zh-CN)  
+[返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.17-beta`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
   
 本篇文档假定你已清楚如何使用WPF资源字典。资源字典可以被添加在App.xaml中来获得全局效果，或是放置在控件的Resources属性中来影响该控件及子控件的效果。有关如何使用资源字典（`ResourceDictionary`），或如何使用合并资源字典（`MergedResourceDictionaries`），请使用这些关键字查阅WPF教程。  
 另外，本篇文档中提及的 `Xxx` 均表示可能出现的前缀或后缀英文单词，而非实际的属性名称。  
@@ -133,7 +133,7 @@ xmlns:purs="clr-namespace:Panuon.UI.Silver.Resources;assembly=Panuon.UI.Silver"
 `自定义控件（如WindowX 、 CalendarX等）中的组件资源键样式不依赖任何资源字典。在不引用任何资源字典的情况下就能继承资源键中的样式。`  
 通常情况下，组件资源键的样式中只包含与显示效果有关的属性。这意味着，继承组件资源键的样式并不是必须的；但如果不从该资源键上继承样式，你可能需要通过添加更多的新属性来保证显示效果。  
   
-`自2.2.17-beta以上版本开始，所有名为ItemContainerStyle的属性都不再提供组件资源键。对于原生控件（例如ComboBoxItem），需要继承{StaticResource {x:Type ComboBoxItem}}样式；对于自定义控件（例如CalendarXItem），无需继承任何样式。有关继承样式的说明和示例，请参考对应的控件文档。`
+`自2.2.17-alpha以上版本开始，所有名为ItemContainerStyle的属性都不再提供组件资源键。对于原生控件（例如ComboBoxItem），需要继承{StaticResource {x:Type ComboBoxItem}}样式；对于自定义控件（例如CalendarXItem），无需继承任何样式。有关继承样式的说明和示例，请参考对应的控件文档。`
 
 ### 资源键格式
 资源键的格式通常为（以控件文档中提供的为准）：  
@@ -150,7 +150,7 @@ xmlns:purs="clr-namespace:Panuon.UI.Silver.Resources;assembly=Panuon.UI.Silver"
 上述示例演示了继承WindowX最小化按钮样式的方法。其中，`ResourceId`的内容与 _`WindowXCaption.MinimizeButtonStyle`_ 附加属性的名称保持一致，`TypeInTargetAssembly` 的内容则与类型 _`pu:WindowXCaption`_ 保持一致。在Panuon.UI.Silver中，所有的资源键命名都遵循这种格式。  
   
 #### 资源键简化
-在v2.2.17-beta以上的版本中，Panuon.UI.Silver提供了更加简便的方式来访问资源键。  
+在v2.2.17-alpha以上的版本中，Panuon.UI.Silver提供了更加简便的方式来访问资源键。  
 通常情况下，简化资源键与属性的全称保持一致。  
 上述示例可以被以下代码替代：
 

@@ -1,7 +1,7 @@
 # Button 按钮
-[返回目录](Home-zh-CN)  
+[返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.17-beta`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
 
 
 ## 概述
@@ -15,6 +15,7 @@
 静态类  
 
 提供一系列属性和方法, 用于自定义 _Button_ 控件的样式。 
+此类型仅可以在 _Button_ 控件上使用。  
 
 [滚动至示例](#示例)
 
@@ -27,7 +28,7 @@
   
 ### 自定义样式提示
 _`HoverBackground`_ 和 _`ClickBackground`_ 属性的默认值会设置成比 _`Background`_ 属性更浅的颜色(如果后者为 _`System.Media.SolidColorBrush`_ 类型)，如果不需要显示悬浮背景色和点击背景色，可以将其设置为 `Null` (在Xaml中为 `{x:Null}` )。  
-_`BorderThickness`_ 属性的默认值为 `0,0,0,0`， _`Padding`_ 属性的默认值为 `5,0,5,0`， _`IconHelper.Margin`_ 属性的默认值为 `0,0,5,0`。  
+_`BorderThickness`_ 属性的默认值为 `0,0,0,0`， _`Padding`_ 属性的默认值为 _5,0,5,0_ ， _`IconHelper.Margin`_ 属性的默认值为 _0,0,5,0_ 。  
 若要更改通过 _`Icon`_ 属性定义的图标的其他属性, 请查看[_`IconHelper`_ 辅助类](IconHelper-zh-CN)。  
 若要更改通过 _`ShadowColor`_ 属性定义的阴影效果的详细数值, 请查看[_`ShadowHelper`_ 辅助类](ShadowHelper-zh-CN)。  
   

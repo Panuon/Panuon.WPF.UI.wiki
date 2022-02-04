@@ -1,7 +1,7 @@
 # TextBox 输入框
-[返回目录](Home-zh-CN)  
+[返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.17-beta`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
 
 
 ## 概述
@@ -14,7 +14,8 @@
 独立资源样式键:&nbsp;&nbsp;&nbsp;&nbsp;_purs:StyleKeys.TextBoxStyle_  
 静态类  
 
-提供一系列属性和方法, 用于自定义 _TextBox_ 控件的样式。 
+提供一系列属性和方法, 用于自定义 _TextBox_ 控件的样式。  
+此类型仅可以在 _TextBox_ 控件上使用。  
 
 [滚动至示例](#示例)
 
@@ -27,7 +28,7 @@
   
 ### 自定义样式提示
 _`WatermarkForeground`_ 的默认值会设置成比 _`Foreground`_ 属性更浅的颜色(如果后者为 _`System.Media.SolidColorBrush`_ 类型)。  
-_`Padding`_ 属性的默认值为 `5,0,5,0`， _`IconHelper.Margin`_ 属性的默认值为 `10,0,0,0`。  
+_`Padding`_ 属性的默认值为 _5,0,5,0_ ， _`IconHelper.Margin`_ 属性的默认值为 _10,0,0,0_ 。  
 若要更改通过 _`Icon`_ 属性定义的图标的其他属性, 请查看[_`IconHelper`_ 辅助类](IconHelper-zh-CN)。  
 若要更改通过 _`ShadowColor`_ 附加属性定义的阴影效果的详细属性, 请查看[_`ShadowHelper`_ 辅助类](ShadowHelper-zh-CN)。  
   
