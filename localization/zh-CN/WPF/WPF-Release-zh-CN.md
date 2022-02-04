@@ -16,9 +16,9 @@ _2022/2/4_
 
 ### 新增
 新功能：  
-MessageBoxX新增了`countdown`参数。此参数可以用于设置触发默认按钮的倒计时。倒计时的秒数会显示在默认按钮的内容末尾。  
-TextBoxHelper新增了 _`FocusedBorderThickness`_ 属性。  
-ToggleButtonHelper新增了 _`CheckedShadowColor`_ 属性。
+_`MessageBoxX`_ 新增了`countdown`参数。此参数可以用于设置触发默认按钮的倒计时。倒计时的秒数会显示在默认按钮的内容末尾。  
+_`TextBoxHelper`_ 新增了 _`FocusedBorderThickness`_ 属性。  
+ToggleButtonHelper新增了 _`CheckedShadowColor`_ 属性。  
 _`DataGridHelper`_ 新增了 _`CornerRadius`_ （圆角）、 _`ShadowColor`_ （阴影）、 _`IsHorizontalScrollBarCrossingFrozenColumns`_ （使水平滚动条在显示上跨过冻结的列）、 _`IsVerticalScrollBarCrossingColumnHeaderPanel`_ （使垂直滚动条在显示上跨过列标头栏）等十余个属性。  
 
 新控件：  
