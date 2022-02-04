@@ -24,7 +24,7 @@ _`DataGridHelper`_ 新增了 _`CornerRadius`_ （圆角）、 _`ShadowColor`_ �
 新控件：  
 _`CalendarX`_ / _`CalendarXItem`_ 日历控件  
 _`DateTimePicker`_ 日期时间选择器（时间选择暂未支持）  
-_`Breadcrumb`_ / BreadcrumbItem`_ 面包屑导航  
+_`Breadcrumb`_ / _`BreadcrumbItem`_ 面包屑导航  
 _`SearchBox`_ 搜索控件
 
 ### 改动
