@@ -26,7 +26,7 @@
   
 ### 自定义样式提示
 _`InteropOwnersMask`_ 属性的默认值为 `True` , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
-_`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体失去阴影效果。在Net40中修改 _`WindowChrome.WindowChrome`_ , 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。  
+_`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体失去阴影，或失去拖拽调整窗体大小的功能。在Net40中修改 _`WindowChrome.WindowChrome`_ , 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。要查看设置圆角后的效果，参见[示例4](#示例4)。  
 在使用 _`WindowX`_ 时，你的页面后端 `.xaml.cs` 中的窗体继承基类也要从 _`Window`_ 更改为 _`Panuon.UI.Silver.WindowX`_。否则将引发编译失败。  
   
 ***
@@ -105,7 +105,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     <pu:AeroWindowXEffect Background="#66FFFFFF" />
 </pu:WindowX.Effect>
 ```
-![image](https://user-images.githubusercontent.com/23360265/128792061-4547fe87-1f4e-4959-bbcb-f1a1fe027f99.png)  
+<img height="250" src="https://user-images.githubusercontent.com/23360265/128792061-4547fe87-1f4e-4959-bbcb-f1a1fe027f99.png"></img>
 
 #### Acrylic 亚克力特效
 请注意，由于系统原因，在Windows 10 1903以上的版本中，启用此特效并拖拽、缩放窗体会造成显著延迟与卡顿。  
@@ -115,7 +115,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     <pu:AcrylicWindowXEffect AccentColor="#66FFFFFF" />
 </pu:WindowX.Effect>
 ```
-![image](https://user-images.githubusercontent.com/23360265/128792643-a7c2b863-07ab-4077-a548-1cbfe88cad96.png)
+<img height="250" src="https://user-images.githubusercontent.com/23360265/128792643-a7c2b863-07ab-4077-a548-1cbfe88cad96.png"></img>
 
 ***
  
@@ -173,15 +173,15 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 ### _MinimizeButtonStyle_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
-
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}_  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:WindowXCaption.MinimizeButtonStyle}_  
 `在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXMinimizeButtonStyle`_ 。  
-
 窗体X的最小化按钮样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
-       TargetType="Button">
+<Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}"
+       TargetType="Button"
+       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyle}}">
     <Setter Property="Background"
             Value="Transparent" />
     <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -215,12 +215,14 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 ### _MaximizeButtonStyle_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}_  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:WindowXCaption.MaximizeButtonStyle}_  
 窗体X的最大化按钮样式。  
 `在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXMaximizeButtonStyle`_ 。  
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
-       TargetType="Button">
+<Style x:Key="{ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}"
+       TargetType="Button"
+       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyle}}">
     <Setter Property="Background"
             Value="Transparent" />
     <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -254,13 +256,15 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 ### _MinimizeButtonStyle_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=CloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=CloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}_  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:WindowXCaption.CloseButtonStyle}_  
 窗体X的关闭按钮样式。  
 `在2.2.12-alpha之前，此资源键的名称为 ` _`WindowXCloseButtonStyle`_ 。    
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}"
-       TargetType="Button">
+<Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXCaption}}"
+       TargetType="Button"
+       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyle}}">
     <Setter Property="Background"
             Value="Transparent" />
     <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -295,7 +299,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ## 示例
 
 ### 示例1
-![示例1](https://user-images.githubusercontent.com/23360265/126953471-8b601597-4d21-4fc1-8b62-a322e83e7852.png)
+<img height="250" src="https://user-images.githubusercontent.com/23360265/126953471-8b601597-4d21-4fc1-8b62-a322e83e7852.png"></img>
 
 ```
 <pu:WindowX x:Class="WpfApplication.FooView"
@@ -323,7 +327,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ```
 
 ### 示例2
-![示例2](https://user-images.githubusercontent.com/23360265/126951142-5dfddc04-7c1e-454e-9d70-b6ab66263f27.png)
+<img height="250" src="https://user-images.githubusercontent.com/23360265/126951142-5dfddc04-7c1e-454e-9d70-b6ab66263f27.png"></img>
 
 ```
 <pu:WindowX x:Class="WpfApplication.FooView"
@@ -393,7 +397,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ```
 
 ### 示例3
-![image](https://user-images.githubusercontent.com/23360265/128981720-709ed8a2-a056-4662-94b4-1c5c863b5c62.png)  
+<img height="250" src="https://user-images.githubusercontent.com/23360265/128981720-709ed8a2-a056-4662-94b4-1c5c863b5c62.png"></img>
   
 ```
 <pu:WindowX x:Class="WpfApplication.FooView"
@@ -427,7 +431,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.HeaderTemplate>
     <pu:WindowXCaption.MinimizeButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=MinimizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+               BasedOn="{StaticResource pu:WindowXCaption.MinimizeButtonStyle}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -438,7 +442,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.MinimizeButtonStyle>
     <pu:WindowXCaption.MaximizeButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=MaximizeButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+               BasedOn="{StaticResource pu:WindowXCaption.MaximizeButtonStyle}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -449,7 +453,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.MaximizeButtonStyle>
     <pu:WindowXCaption.CloseButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=CloseButtonStyle, TypeInTargetAssembly={x:Type pu:WindowX}}}">
+               BasedOn="{StaticResource pu:WindowXCaption.CloseButtonStyle}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -458,6 +462,32 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
                     Value="#FF4C4C" />
         </Style>
     </pu:WindowXCaption.CloseButtonStyle>
+    <Grid>
+
+    </Grid>
+</pu:WindowX>
+```
+
+### 示例4
+<img height="250" src="https://user-images.githubusercontent.com/23360265/151109573-f8b69165-454c-4887-a842-3dd0e3d75c82.png"></img>
+ 
+```
+<pu:WindowX x:Class="WpfApplication.FooView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+            xmlns:local="clr-namespace:WpfApplication"
+            mc:Ignorable="d"
+            Title="FooView"
+            Height="250"
+            Width="400">
+    <WindowChrome.WindowChrome>
+        <WindowChrome ResizeBorderThickness="5"
+                      GlassFrameThickness="0"
+                      CornerRadius="25"/>
+    </WindowChrome.WindowChrome>
     <Grid>
 
     </Grid>
