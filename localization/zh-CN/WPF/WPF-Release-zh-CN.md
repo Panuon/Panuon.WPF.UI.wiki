@@ -18,14 +18,14 @@ _2022/2/4_
 新功能：  
 _`MessageBoxX`_ 新增了`countdown`参数。此参数可以用于设置触发默认按钮的倒计时。倒计时的秒数会显示在默认按钮的内容末尾。  
 _`TextBoxHelper`_ 新增了 _`FocusedBorderThickness`_ 属性。  
-ToggleButtonHelper新增了 _`CheckedShadowColor`_ 属性。  
+_`ToggleButtonHelper`_ 新增了 _`CheckedShadowColor`_ 属性。  
 _`DataGridHelper`_ 新增了 _`CornerRadius`_ （圆角）、 _`ShadowColor`_ （阴影）、 _`IsHorizontalScrollBarCrossingFrozenColumns`_ （使水平滚动条在显示上跨过冻结的列）、 _`IsVerticalScrollBarCrossingColumnHeaderPanel`_ （使垂直滚动条在显示上跨过列标头栏）等十余个属性。  
 
 新控件：  
-CalendarX / CalendarXItem 日历控件  
-DateTimePicker 日期时间选择器（时间选择暂未支持）  
-Breadcrumb / BreadcrumbItem 面包屑导航  
-SearchDropDown 搜索控件
+_`CalendarX`_ / _`CalendarXItem`_ 日历控件  
+_`DateTimePicker`_ 日期时间选择器（时间选择暂未支持）  
+_`Breadcrumb`_ / BreadcrumbItem`_ 面包屑导航  
+_`SearchBox`_ 搜索控件
 
 ### 改动
 上个版本中发布的ComponentKeys键类现已删除。现在，组件资源键可以使用更简单的方式，并且无需引用资源字典。有关使用缩略资源键的方法，请参考[命名与约定 - 资源键简化](WPF-Contract-zh-CH#资源键简化)。所有示例项目和文档代码示例都已更新。  
