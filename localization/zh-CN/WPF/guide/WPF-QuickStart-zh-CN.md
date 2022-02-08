@@ -25,7 +25,7 @@ Panuon.UI.Silver在专业性和开发效率之间找到了一个相对平衡的�
 <ResourceDictionary Source="pack://application:,,,/Panuon.UI.Silver;component/Control.xaml" />
 ```
   
-事实上，该资源字典是一个资源字典集合，它包含了`Panuon.UI.Silver`中所有支持的原生控件样式。如果你只想使用部分原生控件的样式，或不希望覆盖原生样式，而是单独为某个控件或样式应用效果，请查看[命名与约定 -> 样式](Contract-zh-CN#样式)。  
+事实上，该资源字典是一个资源字典集合，它包含了`Panuon.UI.Silver`中所有支持的原生控件样式。如果你只想使用部分原生控件的样式，或不希望覆盖原生样式，而是单独为某个控件或样式应用效果，请查看[命名与约定 -> 样式](WPF-Contract-zh-CN#样式)。  
   
 ### Step 3 测试一下
 控件文档中有相关的代码示例。  
