@@ -2,7 +2,7 @@
 [返回目录](WPF-Home-zh-CN)  
   
 索引：  
-[2.2.18](#2.2.18)
+[2.2.18](#2.2.18)  
 [2.2.17-alpha](#2.2.17-alpha)
 ***
   
@@ -13,7 +13,7 @@ _2022/3/16_
 
 ### 修复
 修复了 _`MessageBoxX`_ 窗体大小异常的问题。  
-修复了 _`CalendarX`_ 控件中 _`MinDateTime`_ 和 _`MaxDateTime`_ 属性未达到预期效果的问题。  
+修复了 _`CalendarX`_ 控件中 _`MinDate`_ 和 _`MaxDate`_ 属性未达到预期效果的问题。  
 修复了 _`DropDown`_ 控件点击内部内容时导致闪烁的问题。  
 修复了 _`DataGridHelper`_ 中 _`ColumnsSequence`_ 属性无效的问题。  
 修复了 _`MessageBoxX`_ 中使用部分带有 `countdown` 参数方法时会引发异常的问题。由于此参数必须与 `defaultButton` 参数联用，因此删除了部分无效的方法。  
