@@ -15,27 +15,27 @@ _2022/3/16_
 修复了 _`MessageBoxX`_ 窗体大小异常的问题。  
 修复了 _`CalendarX`_ 控件中 _`MinDateTime`_ 和 _`MaxDateTime`_ 属性未达到预期效果的问题。  
 修复了 _`DropDown`_ 控件点击内部内容时导致闪烁的问题。  
-修复了 _`DataGridHelper`_ 中 _`ColumnsSequence`_ 无效的问题。  
-修复了 _`MessageBoxX`_ 中使用部分带有 `countdown` 参数方法时会引发异常的问题。由于此参数必须与 `DefaultButton` 参数联用，因此删除了部分无效的方法。  
+修复了 _`DataGridHelper`_ 中 _`ColumnsSequence`_ 属性无效的问题。  
+修复了 _`MessageBoxX`_ 中使用部分带有 `countdown` 参数方法时会引发异常的问题。由于此参数必须与 `defaultButton` 参数联用，因此删除了部分无效的方法。  
 
 ### 新增
 新功能：  
 _`ColorSelector`_ 新增了 _`ColorEditors`_ 属性。此属性可以控制HEX和RGB文本框编辑器的显示或隐藏。  
 _`ColorPicker`_ 新增了 _`ColorEditors`_ 属性。  
 _`DateTimePicker`_ 现在支持时间选择了。此外，新增了 _`DateTimeSeparatorVisibility`_ 、_`DateTimeSeparatorBrush`_ 、 _`DateTimeSeparatorMargin`_  、 _`DateTimeSeparatorThickness`_ 。这些属性可以用于控制下拉框中日历和时间选择器之间分割线的显示效果。  
-_`FormGroup`_ 新增了 _`ErrorMessageForeground`_ 、 _`InfoMessageForeground`_ 、 _`SuccessMessageForeground`_ 、 _`WarningMessageForeground`_ 属性。这些属性用于控制不同验证结果时消息的前景色。 
-_`SliderHelper`_ 新增了 _`ThumbWidth`_ 、 _`ThumbHeight`_ 、 _`ThumbShadowColor`_ 、 _`ThumbCornerRadius`_ 、 _`ThumbBackground`_ 、 _`ThumbBorderBrush`_ 、 _`ThumbBorderThickness`_ 。这些属性可以直接修改 _`Slider`_ 中 _`Thumb`_ 的样式。
+_`FormGroup`_ 新增了 _`ErrorMessageForeground`_ 、 _`InfoMessageForeground`_ 、 _`SuccessMessageForeground`_ 、 _`WarningMessageForeground`_ 属性。这些属性用于控制不同验证结果时显示的消息的前景色。   
+_`SliderHelper`_ 新增了 _`ThumbWidth`_ 、 _`ThumbHeight`_ 、 _`ThumbShadowColor`_ 、 _`ThumbCornerRadius`_ 、 _`ThumbBackground`_ 、 _`ThumbBorderBrush`_ 、 _`ThumbBorderThickness`_ 属性。这些属性可以直接修改 _`Slider`_ 中 _`Thumb`_ 的样式。  
   
 改进：  
-_`PopupX`_ 控件不会再始终位于所有系统窗体的顶部。在其内部放入复杂控件时，展开时也不会再出现位置闪烁。所有使用 _`PopupX`_ 的控件（如 _`ComboBox`_ 、 _`DropDown`_ 等）都会拥有此效果。 
+_`PopupX`_ 控件不会再始终位于所有系统窗体的顶部。在其内部放入复杂控件时，展开时也不会再出现位置闪烁。所有使用 _`PopupX`_ 的控件（如 _`ComboBox`_ 、 _`DropDown`_ 等）都会拥有此效果。   
 _`MessageBoxX`_ 中展示消息的容器使用 _`TextBox`_ 控件替代了 _`TextBlock`_ 控件。  
-优化了 _`PendingBox`_ 的显示效果。
+优化了 _`PendingBox`_ 的显示效果。  
 
 新控件：  
 _`TimeSelector`_ 和 _`TimeSelectorItem`_ 时间选择控件。此控件已成为 _`DateTimePicker`_ 控件的一部分，你也可以单独使用这个控件。  
 
 ### 改动
-_`ColorSelector`_ 的 _`SliderStyle`_ 属性拆分为 _`AccentColorSliderStyle`_ 和 _`OpacitySliderStyle`_ 。 _`InputTextBoxStyle`_ 属性重命名为 _`EditorTextBoxStyle`_ 。Samples项目中的FormView更新了示例。  
+_`ColorSelector`_ 的 _`SliderStyle`_ 属性拆分为 _`AccentColorSliderStyle`_ 和 _`OpacitySliderStyle`_ 属性。另外， _`InputTextBoxStyle`_ 属性重命名为 _`EditorTextBoxStyle`_ 。Samples项目中的FormView更新了示例。  
 
 
 
