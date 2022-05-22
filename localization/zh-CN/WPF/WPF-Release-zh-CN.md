@@ -2,10 +2,50 @@
 [返回目录](WPF-Home-zh-CN)  
   
 索引：  
+[2.2.19](#2219)  
 [2.2.18](#2218)  
 [2.2.17-alpha](#2217-alpha)
 ***
   
+## 2.2.19
+_2022/5/22_  
+  
+本次发布更新了较多内容，请谨慎完成更新。  
+另请注意：第二版PanuonIconFont仍在更新中，符号代码随时有可能发生改变，不建议在正式环境中使用。  
+通过优化 `Template` 结构，在最优情况下，控件的加载性能最高可以提升约 50% 。提升效果因不同的样式而异，不对此效果做出任何保证。  
+在之前的版本中，收到了关于 _`ScrollViewer`_ 内部的滚动条出现内容遮挡的问题。事实上，这是由 _`ScrollViewerHelper.ScrollBarPosition`_ 属性控制的；为了不对用户产生困扰，新版本中这个属性的值已经从 `Inside` 变为 `Outside` 。如果需要将滚动条显示在容器内部，请重新修改此属性的值（这个属性支持在控件树中继承）。  
+
+### 修复
+修复了 _`RadioButton`_ 中 _`ToggleBrush`_ 和 _`CheckedToggleBrush`_ 绑定相反的问题。要更改选中状态下的圆钮颜色，请通过 _`CheckedToggleBrush`_ 而不是 _`ToggleBrush`_ 。另外，还修复了圆钮出现显示偏移，不在中央圆心的问题。  
+修复了 _`CheckBox`_ 在动态修改 _`GlyphBrush`_ 和 _`CheckedGlyphBrush`_ 时，可能出现勾选对号不显示的问题。  
+修复了 _`CalendarX`_ 星期显示异常的问题。  
+修复了 _`TimeSelector`_ 控件中 _`MinTime`_ 和 _`MaxTime`_ 属性无法动态修改的问题。  
+修复了 _`DateTimePicker`_ 控件中 _`MinDateTime`_ 和 _`MaxDateTime`_ 属性动态修改效果不及预期的问题。  
+修复了 _`CacheControl`_ 中子控件大小测量异常，导致滚动条无法显示的问题。  
+修复了 _`DataGridHelper`_ 中 _`IsVerticalScrollBarCrossingColumnHeaderPanel`_ 和 _`IsHorizontalScrollBarCrossingFrozenColumns`_ 效果相反的问题。  
+
+### 新增
+新功能：  
+_`ComboBoxHelper`_ 新增了 _`ItemsHorizontalContentAlignment`_ 和 _`ItemsVerticalContentAlignment`_ 属性。此属性允许与Content呈现不同的对齐布局。    
+_`ExpanderHelper`_ 新增了 _`HeaderFontSize`_ 、 _`InfoMessageForeground`_ 、 _`HeaderFontFamily`_ 属性。  
+
+  
+改进：  
+_`PopupX`_ 控件不会再始终位于所有系统窗体的顶部。在其内部放入复杂控件时，展开时也不会再出现位置闪烁。所有使用 _`PopupX`_ 的控件（如 _`ComboBox`_ 、 _`DropDown`_ 等）都会拥有此效果。   
+_`MessageBoxX`_ 中展示消息的容器使用 _`TextBox`_ 控件替代了 _`TextBlock`_ 控件。  
+优化了 _`PendingBox`_ 的显示效果。  
+
+新控件：  
+_`TimeSelector`_ 和 _`TimeSelectorItem`_ 时间选择控件。此控件已成为 _`DateTimePicker`_ 控件的一部分，你也可以单独使用这个控件。  
+
+### 改动
+由于翻译问题，所有以 _`Nullablexxx`_ 开头的属性都被重命名为 _`Nullxxx`_ 。  
+_`ComboBoxHelper`_ 中删除了 _`IsSearchBoxPinned`_ 属性。搜索框必须固定在下拉框的顶部，否则 _`ComboBox`_ 的虚拟化将会失效。  
+_`ListBoxHelper`_ 的 _`EmptyBackground`_ 属性更改为了 _`EmptyContent`_ 属性。当 _`HasItems`_ 属性为 `False` 时，ListBox的显示区域将被此属性的值覆盖。
+_`ScrollBarHelper`_ 的 _`ThemeCornerRadius`_ 属性的默认值由 `5` 更改为 `1` 。  
+_`ToggleButtonHelper`_ 中新增了 _`CheckedIcon`_ 属性。  
+
+
 ## 2.2.18
 _2022/3/16_  
   
