@@ -26,17 +26,8 @@ _2022/5/22_
 
 ### 新增
 新功能：  
-_`ComboBoxHelper`_ 新增了 _`ItemsHorizontalContentAlignment`_ 和 _`ItemsVerticalContentAlignment`_ 属性。此属性允许与Content呈现不同的对齐布局。    
-_`ExpanderHelper`_ 新增了 _`HeaderFontSize`_ 、 _`InfoMessageForeground`_ 、 _`HeaderFontFamily`_ 属性。  
-
-  
-改进：  
-_`PopupX`_ 控件不会再始终位于所有系统窗体的顶部。在其内部放入复杂控件时，展开时也不会再出现位置闪烁。所有使用 _`PopupX`_ 的控件（如 _`ComboBox`_ 、 _`DropDown`_ 等）都会拥有此效果。   
-_`MessageBoxX`_ 中展示消息的容器使用 _`TextBox`_ 控件替代了 _`TextBlock`_ 控件。  
-优化了 _`PendingBox`_ 的显示效果。  
-
-新控件：  
-_`TimeSelector`_ 和 _`TimeSelectorItem`_ 时间选择控件。此控件已成为 _`DateTimePicker`_ 控件的一部分，你也可以单独使用这个控件。  
+_`ComboBoxHelper`_ 新增了 _`ItemsHorizontalContentAlignment`_ 和 _`ItemsVerticalContentAlignment`_ 属性。此属性允许与 `Content` 呈现不同的对齐布局。    
+_`ExpanderHelper`_ 新增了 _`HeaderFontSize`_ 、 _`HeaderFontFamily`_ 属性。  
 
 ### 改动
 由于翻译问题，所有以 _`Nullablexxx`_ 开头的属性都被重命名为 _`Nullxxx`_ 。  
