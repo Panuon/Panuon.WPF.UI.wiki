@@ -12,6 +12,7 @@ Panuon.UI.Silver在专业性和开发效率之间找到了一个相对平衡的�
 不建议学习能力不足的开发者使用本控件库。在正式应用本控件库之前，你可能需要一些时间来适应本控件库的基础框架。  
   
 ## 开始使用
+
 ### Step 1 添加引用
 在你项目里的Nuget包管理器中（右击项目中的“引用”，选择“管理Nuget程序包”），搜索并安装`Panuon.UI.Silver`包。确保你安装的是2.2及以上的版本。如果没有显示，请勾选“包含预发行版”。  
 安装`Panuon.UI.Silver`将自动为你安装依赖包`Panuon.UI.Core`。如果你的项目使用Net 4.0，还将自动为你安装`Microsoft.Windows.Shell`包。  
@@ -24,6 +25,9 @@ Panuon.UI.Silver在专业性和开发效率之间找到了一个相对平衡的�
 ```
 <ResourceDictionary Source="pack://application:,,,/Panuon.UI.Silver;component/Control.xaml" />
 ```
+在修改后，你的App.xaml应当如下：
+```
+```
   
 事实上，该资源字典是一个资源字典集合，它包含了`Panuon.UI.Silver`中所有支持的原生控件样式。如果你只想使用部分原生控件的样式，或不希望覆盖原生样式，而是单独为某个控件或样式应用效果，请查看[命名与约定 -> 样式](WPF-Contract-zh-CN#样式)。  
   
@@ -33,4 +37,5 @@ Panuon.UI.Silver在专业性和开发效率之间找到了一个相对平衡的�
 如果无法编译项目，或样式没有生效，请查看[常见问题 -> 错误排除](QA-zh-CN#错误排除)。  
 
 [返回目录](WPF-Home-zh-CN)  
+  
 ***

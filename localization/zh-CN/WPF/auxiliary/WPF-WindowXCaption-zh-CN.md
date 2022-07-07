@@ -12,10 +12,9 @@
 静态类  
   
 提供一系列属性和方法, 用于定义 [_Window_](WindowX-zh-CN) 控件的标题栏样式。  
-
-
+  
 ***
-
+  
 ## 备注
 
 ### 属性间的相互作用
@@ -115,7 +114,7 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Binding WindowXCaption.CloseButtonStyle}`  
 获取或设置当窗体幕布层显示时，最小化按钮的样式。  
- 
+  
 ***
   
 ## 公开的资源键
@@ -248,5 +247,5 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
             Value="&#xe92d;" />
 </Style>
 ```
-
+  
 ***

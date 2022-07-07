@@ -55,7 +55,7 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
 </ComboBox>
 ```
 当鼠标悬浮在第1、2个 _`ComboBoxItem`_ 上时，它的背景色会变成红色；当鼠标悬浮在第3个子项上时， _`ComboBoxItem`_ 的背景色会变成蓝色。  
-
+  
 ***
   
 ## 样式
@@ -125,9 +125,9 @@ xmlns:purs="clr-namespace:Panuon.UI.Silver.Resources;assembly=Panuon.UI.Silver"
 ```
 
 `注意：使用ComboBox、ListBox、Menu等控件的样式时，需要额外引用对应的Item控件类型的资源字典，例如ComboBoxItem.xaml，并在控件的ItemContainerStyle属性中编写其Item的样式（继承purs:StyleKeys.XxxItemStyle）；ContextMenu控件除外。`  
-
+  
 ***
-
+  
 ## 组件资源键
 如果Panuon.UI.Silver在控件内使用了另一个控件（例如 _`WindowX`_ 标题栏中的最小化按钮 _`Button`_ 控件），并且你需要重新定义该控件的样式，就需要通过继承资源键的方式来继承原有样式的属性值，并在此基础上进行修改。  
 `自定义控件（如WindowX 、 CalendarX等）中的组件资源键样式不依赖任何资源字典。在不引用任何资源字典的情况下就能继承资源键中的样式。`  

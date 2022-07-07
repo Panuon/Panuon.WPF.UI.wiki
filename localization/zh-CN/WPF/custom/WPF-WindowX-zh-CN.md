@@ -16,9 +16,9 @@
 有关为窗体提供模态按钮的更多内容，请参考 [_WindowXModalDialog_](WPF-WindowXModalDialog-zh-CN) 模态对话框辅助类。  
 
 [滚动至示例](#示例)
-
+  
 ***
-
+  
 ## 备注
 
 ### 属性间的相互作用
@@ -130,9 +130,9 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 </pu:WindowX.Effect>
 ```
 <img height="250" src="https://user-images.githubusercontent.com/23360265/128792643-a7c2b863-07ab-4077-a548-1cbfe88cad96.png"></img>
-
+  
 ***
- 
+  
 ## 附加属性
 
 ### _IsDragMoveArea_
@@ -141,7 +141,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 获取或设置是否将该控件标记为窗体拖拽区域的一部分。请注意, 如果没有为控件指定非 _Null_ 的背景色, 拖拽可能不会生效。  
   
 ***
-
+  
 ## 方法
 
 ### _Minimize()_
@@ -167,9 +167,22 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 
 ### _Set<T>(ref T identifer, T value, [CallerMemberName] string propertyName = null)_
 设置字段对应的属性值, 并通知属性发生了变化。仅在 _`DataContext = this`_ 时可用。  
-
+  
 ***
+  
+## 命令
 
+### _MinimizeCommand_
+最小化当前窗体。  
+
+### _MaximizeCommand_
+最大化当前窗体。  
+
+### _CloseCommand_
+关闭窗体。  
+  
+***
+  
 ## 示例
 
 ### 示例1
@@ -367,6 +380,5 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </Grid>
 </pu:WindowX>
 ```
-
   
 ***

@@ -2,11 +2,44 @@
 [返回目录](WPF-Home-zh-CN)  
   
 索引：  
+[2.2.20](#2220)  
 [2.2.19](#2219)  
 [2.2.18](#2218)  
-[2.2.17-alpha](#2217-alpha)
+[2.2.17-alpha](#2217-alpha)  
+  
 ***
   
+## 2.2.20
+_2022/7/7_  
+本次发布更新了较多内容，请谨慎完成更新。  
+该版本是`Panuon.UI.Silver`的最后一个版本。为了方便推出其他的开源库，`Panuon.UI.Silver`将被重命名为`Panuon.WPF.UI`。`Panuon.WPF.UI`提供了一套默认的主题，包含日间和夜间两种配色。  
+要更新到`Panuon.WPF.UI`，你必须先更新到当前版本`2.2.20`，然后进行名称替换。待新库发布后，本页面将推出更新指南。  
+
+### 新增
+新增了 _Badge_ 、 _Carousel_ 、 _CarouselPanel_ 、 _ZoomViewer_ 控件。  
+新增了 _Carousel_ 、 _MessageBoxX_ 、 _NoticeBox_ 、 _PendingBox_ 控件的wiki文档。  
+在 _TextBoxHelper_ 和 _PasswordBoxHelper_ 中新增了 `SelectAllOnFocus` 属性。  
+在 _SliderHelper_ 中新增了 `IsTextVisible` 、 `TextStringFormat` 、 `TextSpacing` 属性。
+在 _MessageBoxX_ 中新增了 _InteropOwnersMask_ 属性。如果不需要遮罩层，可以通过该属性关闭。  
+在 _NoticeBox_ 中新增了带有 `setting` 参数的 _`Show`_ 方法的几个重载。要查看详细的使用方法，请查看wiki文档。  
+
+### 修复
+修复了 `ClickEffect.Shake` 效果抖动不明显的问题。  
+修复了 _DataGridHelper_ 中， `[ColumnDisplayIndex]` 特性标签会导致报错的问题。  
+修复了 _StateControl_ 中，当 `CurrentState` 不满足条件时，显示的内容不会自动隐藏的问题。  
+修复了 _ComboBoxHelper_ 中，当使用了 `BindToEnum` 属性时， `SelectedValue` 属性可能会丢失绑定的问题。  
+修复了 _ProgressBarHelper_ 中，当 `PercentStringFormat` 属性动态改变时， `Text` 不会自动更新的问题。  
+修复了 _SliderHelper_ 中， _ShadowHelper_ 中的属性不会对 `ThumbShadowColor` 属性生效的问题。
+  
+### 改动
+⚠️ 由于翻译问题， _Spinner_ 控件重命名为 _Spin_ ，其他带有 `Spinner` 名称的属性也一并做出了改动。你可以通过全局替换（区分大小写）的方式完成替换。  
+⚠️ _Pagination_ 和 _PaginationItem_ 中以 `CheckedXxx` 或 `ItemsCheckedXxx` 名称的属性被重命名为 `SelectedXxx` 和 `ItemsSelectedXxx` 。  
+⚠️ 由于 _SearchBox_ 控件的问题较多，该控件已经完全重做。具体用法请参考 `Samples/Views/NeteaseMusicView.xaml` 中的示例。  
+⚠️ 删除了 _DataGridHelper_ 中的 `CellPadding` 属性。现在，你可以直接使用 _DataGrid_ 控件原生的 `Padding` 属性来控制内边距。  
+⚠️ 移除了 _NoticeBox_ 中 `Show` 方法的部分重载，新增了带有 `setting` 参数的几个重载方法。要查看详细的使用方法，请查看wiki文档。  
+⚠️ 由于 _Drawer_ 控件的打开关闭问题较多，该控件已经完成了重做，但波及的属性范围不大。现在， _Drawer_ 控件不再需要指定 `MaxWidth` 或 `MaxHeight` 属性了。  
+
+
 ## 2.2.19
 _2022/5/22_  
   

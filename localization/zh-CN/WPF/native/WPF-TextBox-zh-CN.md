@@ -18,17 +18,17 @@
 此类型仅可以在 _TextBox_ 控件上使用。  
 
 [滚动至示例](#示例)
-
+  
 ***
-
+  
 ## 备注
 
 ### 属性间的相互作用
-当 _`IsEnabled`_ 属性的值设为 _False_ 时,  _`Opacity`_ 的属性值将与 _`GlobalSettings.Setting.DisabledOpacity`_ 属性的值绑定（它的默认值为 _0.4_）。有关全局设置的更多内容, 请查看[_`GlobalSettings`_ 辅助类](GlobalSettings-zh-CN)。  
+当 _`IsEnabled`_ 属性的值设为 _False_ 时,  _`Opacity`_ 的属性值将与 _`GlobalSettings.Setting.DisabledOpacity`_ 属性的值绑定（它的默认值为 `0.4`）。有关全局设置的更多内容, 请查看[_`GlobalSettings`_ 辅助类](GlobalSettings-zh-CN)。  
   
 ### 自定义样式提示
 _`WatermarkForeground`_ 的默认值会设置成比 _`Foreground`_ 属性更浅的颜色(如果后者为 _`System.Media.SolidColorBrush`_ 类型)。  
-_`Padding`_ 属性的默认值为 _5,0,5,0_ ， _`IconHelper.Margin`_ 属性的默认值为 _10,0,0,0_ 。  
+_`Padding`_ 属性的默认值为 `5,0,5,0` ， _`IconHelper.Margin`_ 属性的默认值为 `10,0,0,0` 。  
 若要更改通过 _`Icon`_ 属性定义的图标的其他属性, 请查看[_`IconHelper`_ 辅助类](IconHelper-zh-CN)。  
 若要更改通过 _`ShadowColor`_ 附加属性定义的阴影效果的详细属性, 请查看[_`ShadowHelper`_ 辅助类](ShadowHelper-zh-CN)。  
   
@@ -36,7 +36,7 @@ _`Padding`_ 属性的默认值为 _5,0,5,0_ ， _`IconHelper.Margin`_ 属性的�
 _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.SolidColorBrush`_ ）。如果设置为渐变画刷，将引发WPF内部错误。   
   
 ***
-
+  
 ## 附加属性
 
 ### _Icon_
@@ -141,9 +141,8 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
 获取或设置用于清空输入框文本的 _`Button`_ 控件的样式。有关此属性的使用方式，请查看[`示例2`](#示例2)。  
   
-  
 ***
-
+  
 ## 公开的资源键
 有关如何使用资源键的更多内容, 请查看[命名与约定-资源键](WPF-Contract-zh-CN#资源键)。  
 一些无法从外部访问的属性已被隐去。  
@@ -177,9 +176,9 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
             Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TextBox}, Mode=OneWay}" />
 </Style>
 ```
-
+  
 ***
-
+  
 ## 示例
 
 ### 示例1
@@ -231,5 +230,5 @@ xmlns:purs="clr-namespace:Panuon.UI.Silver.Resources;assembly=Panuon.UI.Silver"
     </pu:TextBoxHelper.ClearButtonStyle>
 </TextBox>
 ```
-
+  
 ***
