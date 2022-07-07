@@ -318,7 +318,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.HeaderTemplate>
     <pu:WindowXCaption.MinimizeButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource pu:WindowXCaption.MinimizeButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:WindowXCaption.MinimizeButtonStyle}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -329,7 +329,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.MinimizeButtonStyle>
     <pu:WindowXCaption.MaximizeButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource pu:WindowXCaption.MaximizeButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:WindowXCaption.MaximizeButtonStyle}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -340,7 +340,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.MaximizeButtonStyle>
     <pu:WindowXCaption.CloseButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource pu:WindowXCaption.CloseButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:WindowXCaption.CloseButtonStyle}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
