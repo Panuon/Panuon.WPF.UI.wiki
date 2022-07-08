@@ -1,14 +1,14 @@
 # WindowXCaption 窗体X模态对话框辅助类
 [返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 
 
 ## 概述
 
 类名:&nbsp;&nbsp;&nbsp;&nbsp;_`WindowXCaption`_  
-命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.UI.Silver_  
-位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Helpers/WindowXCaption.cs_  
+命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.WPF.UI_  
+位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.WPF.UI/Helpers/WindowXCaption.cs_  
 静态类  
   
 提供一系列属性和方法, 用于定义 [_Window_](WindowX-zh-CN) 控件的标题栏样式。  

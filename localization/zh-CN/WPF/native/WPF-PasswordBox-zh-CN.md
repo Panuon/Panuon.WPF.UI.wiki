@@ -1,16 +1,16 @@
 # PasswordBox 密码输入框
 [返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 
 
 ## 概述
 
 辅助类名:&nbsp;&nbsp;&nbsp;&nbsp;_`PasswordBoxHelper`_  
-命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.UI.Silver_  
-位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Helpers/PasswordBoxHelper.cs_  
-全局资源字典: &nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.UI.Silver;component/Styles/PasswordBox.xaml_  
-独立资源字典: &nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.UI.Silver;component/Styles/PasswordBoxStyle.xaml_  
+命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.WPF.UI_  
+位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.WPF.UI/Helpers/PasswordBoxHelper.cs_  
+全局资源字典: &nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.WPF.UI;component/Styles/PasswordBox.xaml_  
+独立资源字典: &nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.WPF.UI;component/Styles/PasswordBoxStyle.xaml_  
 独立资源样式键:&nbsp;&nbsp;&nbsp;&nbsp;_purs:StyleKeys.PasswordBoxStyle_  
 静态类  
 
@@ -131,7 +131,7 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
   
   
 ### _ClearButtonVisibility_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.AuxiliaryButtonVisibility`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.AuxiliaryButtonVisibility`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`Collapsed`]&nbsp;/&nbsp;`Visible`&nbsp;/&nbsp;`VisibleOnNonnull`&nbsp;/&nbsp;`VisibleOnHover`&nbsp;/&nbsp;`VisibleOnHoverAndNonnull`&nbsp;/&nbsp;`VisibleOnFocused`&nbsp;/&nbsp;`VisibleOnFocusedAndNonnull`_  
 获取或设置是否在密码输入框的尾部显示清空按钮。`Collapsed` 表示始终不显示，`Visible` 表示始终显示，`VisibleOnNonnull` 表示当密码输入框的文本不为空时显示，`VisibleOnHover` 表示当鼠标悬浮在密码输入框上时显示，`VisibleOnHoverAndNonnull` 表示当鼠标悬浮在密码输入框上且文本不为空时显示，`VisibleOnFocused` 表示当密码输入框获得键盘焦点时显示，`VisibleOnFocusedAndNonnull` 表示当密码输入框获得键盘焦点且文本不为空时显示。  
   
@@ -168,7 +168,7 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
     <Setter Property="local:ButtonHelper.ClickBackground"
             Value="{x:Null}" />
     <Setter Property="FontFamily"
-            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
+            Value="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon" />
     <Setter Property="FontSize"
             Value="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
     <Setter Property="Content"
@@ -185,7 +185,7 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
 ### 示例1
 <img height="120" src="https://user-images.githubusercontent.com/23360265/151971937-f4db2913-1da3-41b3-90b0-7510627717b6.png"></img>
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ···
 
 <PasswordBox Height="40"
@@ -206,8 +206,8 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
 ### 示例2
 <img height="100" src="https://user-images.githubusercontent.com/23360265/151974250-72713384-8036-4306-9331-38e65382c299.png"></img>
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
-xmlns:purs="clr-namespace:Panuon.UI.Silver.Resources;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
 ···
 
 <PasswordBox Height="40"

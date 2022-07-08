@@ -15,10 +15,10 @@ _2022/7/8_
 提醒：为了保护版权信息， `Panuon.WPF.UI` 和 `Panuon.WPF` 库不再使用 MIT 开源许可协议，新的开源许可协议为 Apache-2.0 。  
 默认日间主题和默认夜间主题将在下个版本中提供。  
 
-### 从 `Panuon.UI.Silver 2.2.20` 更新到 `Panuon.WPF.UI 1.0.0`
+### 从 `Panuon.WPF.UI 2.2.20` 更新到 `Panuon.WPF.UI 1.0.0`
 重命名以下名称：  
-`Panuon.UI.Core` -> `Panuon.WPF`  
-`Panuon.UI.Silver` -> `Panuon.WPF.UI`  
+`Panuon.WPF` -> `Panuon.WPF`  
+`Panuon.WPF.UI` -> `Panuon.WPF.UI`  
 
 ### 修复
 修复了 _PasswordHelper_ 中清除按钮前景色为白色的问题。  
@@ -29,7 +29,7 @@ _2022/7/8_
 ## 2.2.20
 _2022/7/7_  
 本次发布更新了较多内容，请谨慎完成更新。  
-该版本是`Panuon.UI.Silver`的最后一个版本。为了方便推出其他的开源库，`Panuon.UI.Silver`将被重命名为`Panuon.WPF.UI`。`Panuon.WPF.UI`提供了一套默认的主题，包含日间和夜间两种配色。  
+该版本是`Panuon.WPF.UI`的最后一个版本。为了方便推出其他的开源库，`Panuon.WPF.UI`将被重命名为`Panuon.WPF.UI`。`Panuon.WPF.UI`提供了一套默认的主题，包含日间和夜间两种配色。  
 要更新到`Panuon.WPF.UI`，你必须先更新到当前版本`2.2.20`，然后进行名称替换。待新库发布后，本页面将推出更新指南。  
 
 ### 新增

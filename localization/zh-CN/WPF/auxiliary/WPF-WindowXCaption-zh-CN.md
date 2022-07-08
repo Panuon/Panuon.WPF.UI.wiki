@@ -1,14 +1,14 @@
 # WindowXCaption 窗体X标题栏辅助类
 [返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 
 
 ## 概述
 
 类名:&nbsp;&nbsp;&nbsp;&nbsp;_`WindowXCaption`_  
-命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.UI.Silver_  
-位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Helpers/WindowXCaption.cs_  
+命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.WPF.UI_  
+位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.WPF.UI/Helpers/WindowXCaption.cs_  
 静态类  
   
 提供一系列属性和方法, 用于定义 [_Window_](WindowX-zh-CN) 控件的标题栏样式。  
@@ -71,7 +71,7 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 获取或设置窗体标题栏区域的标头模板（替换`Icon` 和 `Title` 的位置）。有关此属性的使用方式，请参考 [`示例2`](WindowX-zh-CN#示例2) 和 [`示例3`](WindowX-zh-CN#示例3)。  
   
 ### _HeaderAlignment_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.WindowXHeaderAlignment`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.WindowXHeaderAlignment`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`Left`]&nbsp;/&nbsp;`Center`&nbsp;/&nbsp;`Stretch`  
 获取或设置标头模板在窗体标题栏区域的位置。`Left` 表示铺满标题栏区域的左侧（相对于右侧的按钮组），`Center` 表示在标题栏区域居中，`Stretch` 表示铺满整个标题栏区域（右侧按钮组将置顶）。  
   
@@ -81,7 +81,7 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 获取或设置窗体标题栏区域的扩展控件。扩展控件将显示在按钮组（最小化、最大化、关闭）的左侧。  
   
 ### _Buttons_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.CaptionButtons`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.CaptionButtons`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`All`]&nbsp;/&nbsp;`Close`&nbsp;/&nbsp;`MinimizeClose`&nbsp;/&nbsp;`MaximizeClose`&nbsp;/&nbsp;`None`  
 获取或设置窗体标题栏区域中显示的按钮组。`All` 表示显示所有的按钮（最大化、最小化、关闭），`Close` 表示只显示关闭按钮，`MinimizeClose` 表示只显示最小化和关闭按钮，`MaximizeClose` 表示只显示最大化和关闭按钮，`None` 表示全部隐藏。  
   
@@ -155,7 +155,7 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
     <Setter Property="Padding"
             Value="0" />
     <Setter Property="FontFamily"
-            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
+            Value="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon" />
     <Setter Property="FontSize"
             Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
     <Setter Property="Content"
@@ -197,7 +197,7 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
     <Setter Property="Padding"
             Value="0" />
     <Setter Property="FontFamily"
-            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
+            Value="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon" />
     <Setter Property="FontSize"
             Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
     <Setter Property="Content"
@@ -240,7 +240,7 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
     <Setter Property="Padding"
             Value="0" />
     <Setter Property="FontFamily"
-            Value="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon" />
+            Value="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon" />
     <Setter Property="FontSize"
             Value="{Binding FontSize, Converter={StaticResource {x:Static purs:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
     <Setter Property="Content"

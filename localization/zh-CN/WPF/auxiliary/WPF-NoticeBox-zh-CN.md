@@ -1,18 +1,18 @@
 # NoticeBox 通知
 [返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.20`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 
 
 ## 概述
 
 类名:&nbsp;&nbsp;&nbsp;&nbsp;_`NoticeBox`_  
-命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.UI.Silver_  
-位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Helpers/NoticeBox.cs_  
+命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.WPF.UI_  
+位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.WPF.UI/Helpers/NoticeBox.cs_  
 静态类  
   
 提供一系列属性和方法, 用于在桌面的左下角显示通知。  
-_NoticeBox 通知_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即使不引用 `Control.xaml` ，也可使用 _NoticeBox 通知_ 或自定义它的样式。  
+_NoticeBox 通知_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使不引用 `Control.xaml` ，也可使用 _NoticeBox 通知_ 或自定义它的样式。  
 
 [滚动至示例](#示例)
   
@@ -21,14 +21,14 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即�
 ## 备注
 
 ### 自定义样式提示
-当 `CreateOnNewThread` 属性为 `True` 时（它的默认值为 `True`）， 你无法在通知的内部样式中使用 `Panuon.UI.Silver` 中提供的任何资源（例如 `Style`），因为它们无法跨越线程。因此，_`NoticeBox 通知`_ 是基于自定义或原生控件样式制作的。   
+当 `CreateOnNewThread` 属性为 `True` 时（它的默认值为 `True`）， 你无法在通知的内部样式中使用 `Panuon.WPF.UI` 中提供的任何资源（例如 `Style`），因为它们无法跨越线程。因此，_`NoticeBox 通知`_ 是基于自定义或原生控件样式制作的。   
 除非将 `CreateOnNewThread` 属性显式设置为 `False` ，否则你也应当使用原生控件来完成样式设计。  
 
 ### 注意
 默认情况下，通知会在一个新的线程上启动。这意味着，即使你在打开通知后执行一个UI线程上的耗时操作，通知的UI线程也不会被干扰（即不会出现假死状态）。  
 
-请注意，_Panuon.UI.Silver.Configurations.NoticeBoxSetting_ 和  
- _Panuon.UI.Silver.NoticeBoxSettings_ 是两个完全不同的类型（后者带`s`）。  
+请注意，_Panuon.WPF.UI.Configurations.NoticeBoxSetting_ 和  
+ _Panuon.WPF.UI.NoticeBoxSettings_ 是两个完全不同的类型（后者带`s`）。  
 要统一修改所有 _NoticeBox 通知_ 的样式，你可以在 `cs代码` 中直接修改 _`NoticeBoxSettings.Setting`_ 属性中的内容，或者也可以选择像[示例3](#示例3) 中那样，将属性定义放置在 App.xaml 中。在使用后一种方案时，你仍然可以在 `cs代码` 中使用前一种方案来覆盖属性的值。  
 如果要单独为某个 _NoticeBox 通知_ 指定样式，请使用带有 _`setting`_ 参数的 _`Show`_ 重载方法，并在 `cs代码` 中创建 _MessageBoxSetting_ 对象（或资源字典中创建，并使用 `Application.Current.FindResource()` 等类似的方法找到对象并传入（见[示例2](#示例2)））。  
 一旦 _`Show`_ 方法被调用，之后该方法的 `setting` 参数中就只有 `NoticeBoxItemStyle` 属性会重新生效。要修改其他属性的值，请使用 _`DestoryInstance()`_  方法销毁实例，然后再次调用 _`Show`_ 方法。  
@@ -40,7 +40,7 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即�
 ### _Show_
 该方法带有多个重载，请根据实际需要，选择合适的重载方法。  
 全部参数:&nbsp;&nbsp;&nbsp;&nbsp;_`Window owner, string message, string caption, bool canCancel, MessageBoxXSetting setting`_  
-返回值:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.IPendingHandler`_
+返回值:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.IPendingHandler`_
 显示一个通知。  
 `owner`: 指定通知的 _`Owner`_ 窗体。如果此参数为空，通知会显示在屏幕的中央。当此参数不为空时，通知会显示在该参数窗体的中央。如果该参数窗体是 [_WindowX 窗体X_](WPF-WindowX-zh-cn) 类型，通知在打开和关闭时会自动控制该窗体的遮罩层。  
 `message`: 要显示的消息主体。  
@@ -60,7 +60,7 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即�
 ### _CreateOnNewThread_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`True`  
-获取或设置是否在新线程上打开通知。当此属性值为 `True` 时，`Panuon.UI.Silver`会创建一个新的线程来承载通知。这在执行UI线程长时操作时非常有用。  
+获取或设置是否在新线程上打开通知。当此属性值为 `True` 时，`Panuon.WPF.UI`会创建一个新的线程来承载通知。这在执行UI线程长时操作时非常有用。  
   
   
 ### _NoticeBoxItemStyle_
@@ -70,7 +70,7 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即�
   
   
 ### _AnimationEase_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.AnimationEase`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.AnimationEase`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`None`]&nbsp;/&nbsp;`BackIn`&nbsp;/&nbsp;`BackOut`&nbsp;/&nbsp;`BackInOut`_ ...  
 获取或设置卡片弹出动画使用的缓动函数。有关WPF缓动函数的更多信息，请查阅 `EasingFunction` 相关的文档。  
   
@@ -151,7 +151,7 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即�
   
   
 ### _ClickEffect_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.ClickEffect`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.ClickEffect`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`None`]&nbsp;/&nbsp;`Sink`&nbsp;/&nbsp;`Shake`  
 获取或设置通知项卡片的点击特效。`None` 表示没有点击特效，`Sink` 表示点击时下沉，`Shake` 表示点击时抖动。  
   
@@ -200,7 +200,7 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即�
 <img height="150" src="https://user-images.githubusercontent.com/23360265/177552907-d2fadd6a-9d8b-46dd-994d-7fa1c17abeab.gif"></img>
 
 ```
-using Panuon.UI.Silver;
+using Panuon.WPF.UI;
 ···
 
 var handler = NoticeBox.Show("正在执行...", "提示", MessageBoxIcon.Info);
@@ -212,8 +212,8 @@ var handler = NoticeBox.Show("正在执行...", "提示", MessageBoxIcon.Info);
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
-xmlns:puconfig="clr-namespace:Panuon.UI.Silver.Configurations;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:puconfig="clr-namespace:Panuon.WPF.UI.Configurations;assembly=Panuon.WPF.UI"
 ···
 
 <puconfig:NoticeBoxSetting x:Key="CustomNoticeSetting"
@@ -222,8 +222,8 @@ xmlns:puconfig="clr-namespace:Panuon.UI.Silver.Configurations;assembly=Panuon.UI
 ```
 
 ```
-using Panuon.UI.Silver;
-using Panuon.UI.Silver.Configurations;
+using Panuon.WPF.UI;
+using Panuon.WPF.UI.Configurations;
 ···
 
 var setting = Application.Current.FindResource("CustomNoticeSetting") as NoticeBoxSetting;
@@ -236,7 +236,7 @@ var handler = NoticeBox.Show("正在执行...", "提示", MessageBoxIcon.Info, t
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ···
 
 <!--x:Key的值是任意的，没有特殊要求-->
@@ -260,7 +260,7 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
 ```
   
 ```
-using Panuon.UI.Silver;
+using Panuon.WPF.UI;
 ···
 
 var handler = NoticeBox.Show("正在执行...", "提示", MessageBoxIcon.Info);

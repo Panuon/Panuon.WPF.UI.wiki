@@ -1,16 +1,16 @@
 # Button 按钮
 [返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.17-alpha`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 
 
 ## 概述
 
 辅助类名:&nbsp;&nbsp;&nbsp;&nbsp;_`ButtonHelper`_  
-命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.UI.Silver_  
-位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Helpers/ButtonHelper.cs_  
-全局资源字典:&nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.UI.Silver;component/Styles/Button.xaml_  
-独立资源字典:&nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.UI.Silver;component/Styles/ButtonStyle.xaml_  
+命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.WPF.UI_  
+位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.WPF.UI/Helpers/ButtonHelper.cs_  
+全局资源字典:&nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.WPF.UI;component/Styles/Button.xaml_  
+独立资源字典:&nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.WPF.UI;component/Styles/ButtonStyle.xaml_  
 独立资源样式键:&nbsp;&nbsp;&nbsp;&nbsp;_purs:StyleKeys.ButtonStyle_  
 静态类  
 
@@ -46,7 +46,7 @@ _`BorderThickness`_ 属性的默认值为 `0,0,0,0`， _`Padding`_ 属性的默�
   
 
 ### _IconPlacement_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.IconPlacement`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.IconPlacement`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`Left`]&nbsp;/&nbsp;`Top`&nbsp;/&nbsp;`Right`&nbsp;/&nbsp;`Bottom`_  
 获取或设置图标相对于内容的位置。`Left` 表示显示在内容的左侧，`Top` 表示显示在内容的上方，`Right` 表示显示在内容的右侧，`Bottom` 表示显示在内容的下方。  
   
@@ -119,7 +119,7 @@ _`BorderThickness`_ 属性的默认值为 `0,0,0,0`， _`Padding`_ 属性的默�
   
 
 ### _ClickEffect_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.UI.Silver.ClickEffect`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.ClickEffect`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`None`]&nbsp;/&nbsp;`Sink`&nbsp;/&nbsp;`Shake`  
 获取或设置按钮的点击特效。`None` 表示没有点击特效，`Sink` 表示点击时下沉，`Shake` 表示点击时抖动。  
   
@@ -157,7 +157,7 @@ _`BorderThickness`_ 属性的默认值为 `0,0,0,0`， _`Padding`_ 属性的默�
 ### 示例1
 <img height="80" src="https://user-images.githubusercontent.com/23360265/151112048-03a59169-af8a-46de-b452-17e4b081be58.png"></img>
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ···
 
 <Button Height="40"
@@ -178,7 +178,7 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
 ### 示例2
 <img height="80" src="https://user-images.githubusercontent.com/23360265/151114669-a3406d42-12ca-488f-9528-f8a41b138833.gif"></img>
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ···
 
 <Button Height="40"
@@ -205,7 +205,7 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
 <img height="120" src="https://user-images.githubusercontent.com/23360265/151112414-429fcef5-684d-4f34-8e9a-5cc40f9a42bf.png
 "></img>
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ···
 
 <Button Height="100"
@@ -225,7 +225,7 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
 ### 示例4
 <img height="70" src="https://user-images.githubusercontent.com/23360265/151112799-286b6c1c-9025-474f-97b5-e9d4f978b565.png"></img>
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ···
 
 <Button Height="40"

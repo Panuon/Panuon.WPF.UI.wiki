@@ -1,18 +1,18 @@
 # MessageBoxX 消息框X
 [返回目录](WPF-Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v2.2.20`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 
 
 ## 概述
 
 类名:&nbsp;&nbsp;&nbsp;&nbsp;_`MessageBoxX`_  
-命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.UI.Silver_  
-位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.UI.Silver/Helpers/MessageBoxX.cs_  
+命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.WPF.UI_  
+位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.WPF.UI/Helpers/MessageBoxX.cs_  
 静态类  
   
 提供一系列属性和方法, 用于显示消息框。  
-_MessageBoxX_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即使不引用 `Control.xaml` ，也可使用 _MessageBoxX_ 或自定义它的样式。
+_MessageBoxX_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使不引用 `Control.xaml` ，也可使用 _MessageBoxX_ 或自定义它的样式。
 
 [滚动至示例](#示例)
   
@@ -25,8 +25,8 @@ _MessageBoxX_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即使不�
 
 ### 注意
 和原生的 _MessageBox_ 不同， _MessageBoxX_ 是基于 _WindowX 窗体X_  重新制作的。这意味着 _MessageBoxX_ 不支持服务级别的消息弹框，一些表现行为也可能与 _MessageBox_ 不一致。  
-请注意，_Panuon.UI.Silver.Configurations.MessageBoxXSetting_ 和  
- _Panuon.UI.Silver.MessageBoxXSettings_ 是两个完全不同的类型（后者带`s`）。  
+请注意，_Panuon.WPF.UI.Configurations.MessageBoxXSetting_ 和  
+ _Panuon.WPF.UI.MessageBoxXSettings_ 是两个完全不同的类型（后者带`s`）。  
 要统一修改所有 _MessageBoxX 消息框X_ 的样式，你可以在 `cs代码` 中直接修改 _`MessageBoxXSettings.Setting`_ 属性中的内容，或者也可以选择像[示例3](#示例3) 中那样，将属性定义放置在 App.xaml 中。在使用后一种方案时，你仍然可以在 `cs代码` 中使用前一种方案来覆盖属性的值。  
 如果要单独为某个 _MessageBoxX 消息框X_ 指定样式，请使用带有 `setting` 参数的 _`Show`_ 重载方法，并在 `cs代码` 中创建 _MessageBoxSetting_ 对象（或资源字典中创建，并使用 `Application.Current.FindResource()` 等类似的方法找到对象并传入（见[示例2](#示例2)））。
   
@@ -149,7 +149,7 @@ _MessageBoxX_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即使不�
                          VerticalAlignment="Center"
                          Margin="10,0,20,0"
                          FontSize="40"
-                         FontFamily="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon">
+                         FontFamily="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon">
             <pu:StateItem State="Info">
                 <TextBlock Foreground="#80BEE8"
                            Text="&#xe92f;" />
@@ -223,7 +223,7 @@ _MessageBoxX_ 不依赖任何 `Panuon.UI.Silver` 中的资源字典，即使不�
 <img height="150" src="https://user-images.githubusercontent.com/23360265/177315655-9183bf1f-c618-4402-873d-f901a880ebde.png"></img>
 
 ```
-using Panuon.UI.Silver;
+using Panuon.WPF.UI;
 ···
 
 MessageBoxX.Show(this, "你有一条新消息。", "提示", MessageBoxButton.OK, MessageBoxIcon.Info, DefaultButton.YesOK, 5);
@@ -235,8 +235,8 @@ MessageBoxX.Show(this, "你有一条新消息。", "提示", MessageBoxButton.OK
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
-xmlns:puconfig="clr-namespace:Panuon.UI.Silver.Configurations;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:puconfig="clr-namespace:Panuon.WPF.UI.Configurations;assembly=Panuon.WPF.UI"
 ···
 
 <puconfig:MessageBoxXSetting x:Key="CustomSetting"
@@ -247,8 +247,8 @@ xmlns:puconfig="clr-namespace:Panuon.UI.Silver.Configurations;assembly=Panuon.UI
 ```
 
 ```
-using Panuon.UI.Silver;
-using Panuon.UI.Silver.Configurations;
+using Panuon.WPF.UI;
+using Panuon.WPF.UI.Configurations;
 ···
 
 var setting = Application.Current.FindResource("CustomSetting") as MessageBoxXSetting;
@@ -261,7 +261,7 @@ MessageBoxX.Show(this, "你有一条新消息。", "提示", MessageBoxButton.OK
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ···
 
 <!--x:Key的值是任意的，没有特殊要求-->
@@ -302,7 +302,7 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
+xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ···
 
 <!--x:Key的值是任意的，没有特殊要求-->
@@ -355,7 +355,7 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
                                  HorizontalAlignment="Center"
                                  Margin="0,10,0,10"
                                  FontSize="80"
-                                 FontFamily="/Panuon.UI.Silver;component/Resources/Fonts/#PanuonIcon">
+                                 FontFamily="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon">
                     <pu:StateItem State="Info">
                         <TextBlock Foreground="#80BEE8"
                                    Text="&#xe92f;" />
@@ -391,7 +391,7 @@ xmlns:pu="clr-namespace:Panuon.UI.Silver;assembly=Panuon.UI.Silver"
 ```
   
 ```
-using Panuon.UI.Silver;
+using Panuon.WPF.UI;
 ···
 
 MessageBoxX.Show(this, "你有一条新消息。", "提示", MessageBoxButton.OK, MessageBoxIcon.Info, DefaultButton.YesOK, 5);
