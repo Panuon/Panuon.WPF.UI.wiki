@@ -24,6 +24,7 @@ _2022/7/8_
 修复了 _PasswordHelper_ 中清除按钮前景色为白色的问题。  
 
 ### 改动
+⚠️ 为了不与WPF中的类型名称混淆， `Panuon.WPF` (原 `Panuon.UI.Core`) 中所有的路由事件类型名称由 `XxxEventArgs` 和 `XxxEventHandler` 重命名为 `XxxRoutedEventArgs` 和 `XxxRoutedEventHandler` 。  
 ⚠️ 非常抱歉，由于 `2.2.20` 中的 _Drawer_ 控件出现了更严重的问题，因此回撤了部分代码。使用方式与 `2.2.19` 之前的版本相同，你必须为 _Drawer_ 控件指定 `MaxWidth` 或 `MaxHeight` 方法。  
 
 ## 2.2.20
