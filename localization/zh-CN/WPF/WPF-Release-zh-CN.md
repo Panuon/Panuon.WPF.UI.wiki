@@ -15,7 +15,7 @@ _2022/7/8_
 提醒：为了保护版权信息， `Panuon.WPF.UI` 和 `Panuon.WPF` 库不再使用 MIT 开源许可协议，新的开源许可协议为 Apache-2.0 。  
 默认日间主题和默认夜间主题将在下个版本中提供。  
 
-### 从 `Panuon.WPF.UI 2.2.20` 更新到 `Panuon.WPF.UI 1.0.0`
+### 从 `Panuon.UI.Silver 2.2.20` 更新到 `Panuon.WPF.UI 1.0.0`
 重命名以下名称：  
 `Panuon.WPF` -> `Panuon.WPF`  
 `Panuon.WPF.UI` -> `Panuon.WPF.UI`  
