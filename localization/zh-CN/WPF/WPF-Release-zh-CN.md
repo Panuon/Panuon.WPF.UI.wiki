@@ -19,8 +19,8 @@ _2022/7/7_
 新增了 _Badge_ 、 _Carousel_ 、 _CarouselPanel_ 、 _ZoomViewer_ 控件。  
 新增了 _Carousel_ 、 _MessageBoxX_ 、 _NoticeBox_ 、 _PendingBox_ 控件的wiki文档。  
 在 _TextBoxHelper_ 和 _PasswordBoxHelper_ 中新增了 `SelectAllOnFocus` 属性。  
-在 _SliderHelper_ 中新增了 `IsTextVisible` 、 `TextStringFormat` 、 `TextSpacing` 属性。
-在 _MessageBoxX_ 中新增了 _InteropOwnersMask_ 属性。如果不需要遮罩层，可以通过该属性关闭。  
+在 _SliderHelper_ 中新增了 `IsTextVisible` 、 `TextStringFormat` 、 `TextSpacing` 属性。  
+在 _MessageBoxXSetting_ 中新增了 _InteropOwnersMask_ 属性。如果不需要遮罩层，可以通过该属性关闭。  
 在 _NoticeBox_ 中新增了带有 `setting` 参数的 _`Show`_ 方法的几个重载。要查看详细的使用方法，请查看wiki文档。  
 
 ### 修复
