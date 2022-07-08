@@ -26,7 +26,7 @@ Panuon.UI.Silver（以下简称“本开源项目”）采用MIT开源许可证�
  
 ### 自定义控件
 [WindowX 窗体X](WPF-WindowX-zh-CN)  
-[Carousel 轮播](Carousel-WindowX-zh-CN)  
+[Carousel 轮播](WPF-Carousel-zh-CN)  
   
 ### 辅助类
 [WindowXCaption 窗体X标题栏辅助类](WPF-WindowXCaption-zh-CN)  
