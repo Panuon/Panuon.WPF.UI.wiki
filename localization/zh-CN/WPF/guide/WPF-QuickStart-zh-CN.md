@@ -13,8 +13,8 @@ Panuon.WPF.UI适合你吗？
 ## 开始使用
 
 ### Step 1 添加引用
-在你项目里的Nuget包管理器中（右击项目中的“引用”，选择“管理Nuget程序包”），搜索并安装`Panuon.WPF.UI`包。确保你安装的是2.2及以上的版本。如果没有显示，请勾选“包含预发行版”。  
-安装`Panuon.WPF.UI`将自动为你安装依赖包`Panuon.WPF`。如果你的项目使用Net 4.0，还将自动为你安装`Microsoft.Windows.Shell`包。  
+在你项目里的Nuget包管理器中（右击项目中的“引用”，选择“管理Nuget程序包”），搜索并安装`Panuon.WPF.UI`包。  
+安装`Panuon.WPF.UI`将自动为你安装依赖包`Panuon.WPF`。  
 `注意，Panuon.UI包和Panuon.WPF.UI包不存在依赖关系，你无需安装名为Panuon.UI的Nuget包。`
   
 ### Step 2 添加资源字典
