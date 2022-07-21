@@ -1,7 +1,8 @@
 # 发布日志
-[返回目录](WPF-Home-zh-CN)  
+[返回目录](Home-zh-CN)  
   
 索引：  
+[Panuon.WPF.UI-1.0.3](#103)  
 [Panuon.WPF.UI-1.0.0](#100)  
 [2.2.20](#2220)  
 [2.2.19](#2219)  
@@ -9,16 +10,26 @@
 [2.2.17-alpha](#2217-alpha)  
   
 ***
+
+## 1.0.3
+_2022/7/21_  
   
+### 修复
+修复了 _ScrollViewer_ 中部分情况下滚动会报错的问题。  
+修复了 _Drawer_ 控件关闭打开可能存在异常的问题。  
+修复了 _Expander_ 控件 `ExpandDirection` 为 `Left` 或 `Right` 时箭头位置显示异常的问题。  
+修复了 _Carousel_ 和  _CarouselPanel_ 控件动态删除时可能会报错的问题。  
+
 ## 1.0.0
 _2022/7/8_  
 提醒：为了保护版权信息， `Panuon.WPF.UI` 和 `Panuon.WPF` 库不再使用 MIT 开源许可协议，新的开源许可协议为 Apache-2.0 。  
 默认日间主题和默认夜间主题将在下个版本中提供。  
 
 ### 从 `Panuon.UI.Silver 2.2.20` 更新到 `Panuon.WPF.UI 1.0.0`
-重命名以下名称：  
-`Panuon.WPF` -> `Panuon.WPF`  
-`Panuon.WPF.UI` -> `Panuon.WPF.UI`  
+从你的项目中依次删除 `Panuon.UI.Silver` 和 `Panuon.UI.Core` Nuget包。搜索并安装`Panuon.WPF.UI` 包（这将自动为你安装 `Panuon.WPF` Nuget包），无需手动安装其他名称的包。  
+在代码项目中全局重命名以下名称：  
+`Panuon.UI.Core` -> `Panuon.WPF`  
+`Panuon.UI.Silver` -> `Panuon.WPF.UI`  
 
 ### 修复
 修复了 _PasswordHelper_ 中清除按钮前景色为白色的问题。  
@@ -144,7 +155,7 @@ _`Breadcrumb`_ / _`BreadcrumbItem`_ 面包屑导航
 _`SearchBox`_ 搜索控件
 
 ### 改动
-上个版本中发布的ComponentKeys键类现已删除。现在，组件资源键可以使用更简单的方式，并且无需引用资源字典。有关使用缩略资源键的方法，请参考[命名与约定 - 资源键简化](WPF-Contract-zh-CH#资源键简化)。所有示例项目和文档代码示例都已更新。  
+上个版本中发布的ComponentKeys键类现已删除。现在，组件资源键可以使用更简单的方式，并且无需引用资源字典。有关使用缩略资源键的方法，请参考[命名与约定 - 资源键简化](Contract-zh-CH#资源键简化)。所有示例项目和文档代码示例都已更新。  
   
 所有的 _`WatermarkBrush`_ 属性，或以此名称为尾缀的属性都被重命名为 _`WatermarkForeground`_ 。可以使用`重命名 - 整个解决方案/区分大小写/不全字匹配`来完成这一变更。  
 

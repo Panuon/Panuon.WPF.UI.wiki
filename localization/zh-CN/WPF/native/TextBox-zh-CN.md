@@ -1,5 +1,5 @@
 # TextBox 输入框
-[返回目录](WPF-Home-zh-CN)  
+[返回目录](Home-zh-CN)  
 
 适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 
@@ -144,7 +144,7 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
 ***
   
 ## 公开的资源键
-有关如何使用资源键的更多内容, 请查看[命名与约定-资源键](WPF-Contract-zh-CN#资源键)。  
+有关如何使用资源键的更多内容, 请查看[命名与约定-资源键](Contract-zh-CN#资源键)。  
 一些无法从外部访问的属性已被隐去。  
 
 ### _ClearButtonStyle_

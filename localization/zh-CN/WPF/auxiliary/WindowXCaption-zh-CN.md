@@ -1,5 +1,5 @@
 # WindowXCaption 窗体X标题栏辅助类
-[返回目录](WPF-Home-zh-CN)  
+[返回目录](Home-zh-CN)  
 
 适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 

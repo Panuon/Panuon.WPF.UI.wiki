@@ -1,5 +1,5 @@
 # NoticeBox 通知
-[返回目录](WPF-Home-zh-CN)  
+[返回目录](Home-zh-CN)  
 
 适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
 
@@ -42,7 +42,7 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使�
 全部参数:&nbsp;&nbsp;&nbsp;&nbsp;_`Window owner, string message, string caption, bool canCancel, MessageBoxXSetting setting`_  
 返回值:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.IPendingHandler`_
 显示一个通知。  
-`owner`: 指定通知的 _`Owner`_ 窗体。如果此参数为空，通知会显示在屏幕的中央。当此参数不为空时，通知会显示在该参数窗体的中央。如果该参数窗体是 [_WindowX 窗体X_](WPF-WindowX-zh-cn) 类型，通知在打开和关闭时会自动控制该窗体的遮罩层。  
+`owner`: 指定通知的 _`Owner`_ 窗体。如果此参数为空，通知会显示在屏幕的中央。当此参数不为空时，通知会显示在该参数窗体的中央。如果该参数窗体是 [_WindowX 窗体X_](WindowX-zh-cn) 类型，通知在打开和关闭时会自动控制该窗体的遮罩层。  
 `message`: 要显示的消息主体。  
 `caption`: 要显示的标题。  
 `canCancel`: 是否显示取消通知项卡片并允许用户取消等待。 
@@ -158,7 +158,7 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使�
 ***
   
 ## 公开的资源键
-有关如何使用资源键的更多内容, 请查看[命名与约定-资源键](WPF-Contract-zh-CN#资源键)。  
+有关如何使用资源键的更多内容, 请查看[命名与约定-资源键](Contract-zh-CN#资源键)。  
 一些无法从外部访问的属性已被隐去。  
   
 ### _NoticeBoxItemStyle_
