@@ -11,6 +11,20 @@
   
 ***
 
+## 1.0.6
+
+### 修复
+_2022/8/12_  
+修复了 _RingProgressBar_ 的 `PercentStringFormat` 属性在初始化时不会生效的问题。  
+修复了 _SearchBox_ 、 _DropDown_ 中的子项无法使用 `DataContext` 的问题。  
+修复了 _SearchBox_ 中 `ItemClick` 事件 `ownerType` 参数错误的问题。  
+修复了 _DataGrid_ 中重新设置 `ItemsSource` 后 `ColumnIndex` 混乱的问题。要在使用 `AutoGenerateColumns` 属性的同时使用 `Columns` 集合，且需要自定义这些列的顺序，请使用 `pu:DataGridHelper.ColumnIndex` 属性替代 `DisplayIndex` 属性。  
+修复了 _ScrollViewer_ 和其他带有滚动条的控件（如 _ComboBox_ ）同时使用时，鼠标滚轮被 _ScrollViewer_ 截获的问题。  
+修复了 _TabControlHelper_ 中 `HeaderPanelCornerRadius` 属性类型错误且不生效的问题。   
+  
+### 新增
+新增了 _TabControlHelper_ 中的 `CornerRadius` 、 `ShadowColor` 属性。  
+  
 ## 1.0.5
 _2022/7/23_  
 修复了部分事件出现 `"XXX"必须是使用以关键字“Event”结束的名称注册的 RoutedEvent。` 编译错误的问题。  
