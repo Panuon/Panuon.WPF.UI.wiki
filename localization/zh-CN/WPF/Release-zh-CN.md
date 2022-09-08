@@ -2,6 +2,7 @@
 [返回目录](Home-zh-CN)  
   
 索引：  
+[Panuon.WPF.UI-1.1.1](#111)
 [Panuon.WPF.UI-1.0.3](#103)  
 [Panuon.WPF.UI-1.0.0](#100)  
 [2.2.20](#2220)  
@@ -10,9 +11,10 @@
 [2.2.17-alpha](#2217-alpha)  
   
 ***
+
 ## 1.1.4.1
 _2022/9/8_  
-
+  
 ### 修复
 修复了 _DataGridHelper_ 中部分以 `Row` 和 `Cell` 开头的属性出现显示异常的问题。  
 修复了 _SliderHelper_ 中 `TextStringFormat` 属性默认值错误的问题。  
@@ -28,7 +30,7 @@ _2022/9/8_
   
 ## 1.1.1
 _2022/8/28_  
-
+  
 ### 修改
 ⚠️  删除了 _DataGridHelper_ 中以 `Unit` 开头的属性，新增了一些以 `Cell` 和 `Row` 开头的属性。现在，`DataGridHelper` 不再根据 `SelectionUnit` 来区分高亮效果了。无论你的 `SelectionUnit` 是何种，你都可以通过 `Cell` 和 `Row` 开头的属性分别定义两者的效果。如果你的 `SelectionUnit` 为 `Cell` ，请记得额外将 `RowHoverBackground` 、 `RowSelectedBackground`  设置为 `{x:Null}` 。  
 ⚠️ 为了与其他控件保持一致， _ProgressBar_ 、 _RingProgressBar_ 、 的 `PercentStringFormat` 属性； _SliderHelper_ 的 `TextStringFormat` 属性不再使用 `{0: P2}` 这种格式化方式，你可以直接使用 `P2` 来替代它 （其他格式化同理）。  
@@ -46,11 +48,11 @@ _2022/8/28_
 新增了 _TimeSelector_ 中的 `Mode` 属性，现在它支持选择 时分 或 仅小时 了。  
 新增了 _DateTimePicker_ 中的 `Mode` 属性，现在它支持选择 年月 、 仅年份 、 时分 、 仅小时 了。  
 新增了 _IconHelper_ 中的 `HiddenOnNull` 属性。当此属性的值为 `True` ，且 `Icon` 属性的值为 `Null` 时， `Icon` 的容器仍然会保留占位。   
-
+  
 ## 1.0.6
-
+_2022/8/12_  
+  
 ### 修复
-_2022/8/12_   
 修复了 _RingProgressBar_ 的 `PercentStringFormat` 属性在初始化时不会生效的问题。  
 修复了 _SearchBox_ 、 _DropDown_ 中的子项无法使用 `DataContext` 的问题。  
 修复了 _SearchBox_ 中 `ItemClick` 事件 `ownerType` 参数错误的问题。  
