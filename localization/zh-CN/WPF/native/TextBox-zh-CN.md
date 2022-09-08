@@ -141,6 +141,19 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
 获取或设置用于清空输入框文本的 _`Button`_ 控件的样式。有关此属性的使用方式，请查看[`示例2`](#示例2)。  
   
+
+### _InputLimit_ 
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.InputLimits`_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`None`]&nbsp;/&nbsp;`Digit`&nbsp;/&nbsp;`LowerCaseLetters`&nbsp;/&nbsp;`UpperCaseLetters`&nbsp;/&nbsp;`Point`&nbsp;/&nbsp;`MultiplePoints`&nbsp;/&nbsp;`At`&nbsp;/&nbsp;`MultipleAts`&nbsp;/&nbsp;`Space`&nbsp;/&nbsp;`MultipleSpaces`_  
+获取或设置允许用户在文本框中输入哪些内容。此属性只能限制用户新输入或粘贴的内容，不能用于验证和剔除已有的内容。`None` 表示不限制输入内容，`Digit` 表示允许用户输入数字(0-9)，`LowerCaseLetters` 表示允许用户输入小写字母(a-z)，`UpperCaseLetters` 表示允许用户输入大写字母(A-Z)，`Point` 表示允许 `Text` 中存在单个小数点(.)，`MultiplePoints` 表示允许 `Text` 中存在多个小数点(.)，`At` 表示允许 `Text` 中存在单个关于符号(@)，`MultipleAts` 表示允许 `Text` 中存在多个关于符号(@)，`Space` 表示允许 `Text` 中存在单个空格( )，`MultipleSpaces` 表示允许 `Text` 中存在多个空格( )。   
+当此属性的值不为 `None` 时，输入法将被禁用。此属性的枚举类型是一个标识(Flag)，你可以同时使用多个标识来组合效果。例如：  
+
+```
+pu:TextBoxHelper.InputLimits="Digit,Point"
+
+TextBoxHelper.SetInputLimits(textBox, InputLimits.Digit | InputLimits.Point);
+```
+  
 ***
   
 ## 公开的资源键

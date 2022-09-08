@@ -10,11 +10,47 @@
 [2.2.17-alpha](#2217-alpha)  
   
 ***
+## 1.1.4.1
+_2022/9/8_  
+
+### 修复
+修复了 _DataGridHelper_ 中部分以 `Row` 和 `Cell` 开头的属性出现显示异常的问题。  
+修复了 _SliderHelper_ 中 `TextStringFormat` 属性默认值错误的问题。  
+  
+### 新增
+🌟新增了 _TextBoxHelper_ 中的 `InputLimit` 属性。此属性可以用于限制用户的输入内容（包括粘贴），但不会对已有的内容执行验证或剔除。有关此属性的更多详细信息，请参考[wiki文档](https://github.com/PanuonGroup/Panuon.WPF.UI/wiki/TextBox-zh-CN#InputLimit)。  
+新增了 _ExpanderHelper_ 中的 `HeaderFontWeight` 属性。  
+新增了 _FormGroup_ 中的 `HeaderFontSize` 和 `HeaderFontWeight` 属性。  
+新增了 _GroupBoxHelper_ 中的 `HeaderFontWeight` 属性。  
+新增了 _ListBoxHelper_ 中的 `SelectedItems` 属性。  
+新增了 _ListViewHelper_ 中的 `ColumnHeaderHoverBorderBrush` 、 `ColumnHeaderHoverBorderThickness` 、 `ColumnHeaderClickBorderBrush` 、 `ColumnHeaderClickBorderThickness` 属性。  
+新增了 _DataGridHelper_ 中的 `ColumnHeaderHoverBorderBrush` 、 `ColumnHeaderHoverBorderThickness` 、 `ColumnHeaderClickBorderBrush` 、 `ColumnHeaderClickBorderThickness`  、 `ColumnHeaderFontSize` 、 `ColumnHeaderFontWeight` 、 `ClickToEdit` 、 `ClickToExtendedSelect` 属性。`RowShadowColor` 、 `RowSelectedShadowColor` 属性暂不可用，请不要在代码中使用它们。  
+  
+## 1.1.1
+_2022/8/28_  
+
+### 修改
+⚠️  删除了 _DataGridHelper_ 中以 `Unit` 开头的属性，新增了一些以 `Cell` 和 `Row` 开头的属性。现在，`DataGridHelper` 不再根据 `SelectionUnit` 来区分高亮效果了。无论你的 `SelectionUnit` 是何种，你都可以通过 `Cell` 和 `Row` 开头的属性分别定义两者的效果。如果你的 `SelectionUnit` 为 `Cell` ，请记得额外将 `RowHoverBackground` 、 `RowSelectedBackground`  设置为 `{x:Null}` 。  
+⚠️ 为了与其他控件保持一致， _ProgressBar_ 、 _RingProgressBar_ 、 的 `PercentStringFormat` 属性； _SliderHelper_ 的 `TextStringFormat` 属性不再使用 `{0: P2}` 这种格式化方式，你可以直接使用 `P2` 来替代它 （其他格式化同理）。  
+  
+### 修复
+修复了 _ProgressBar_ 的 `IsIndeterminate` 属性不会生效的问题。  
+修复了 _CarouselPanel_ 的动画移动方向错反的问题。  
+修复了 _PopupX_ 和 _DropDown_ 等控件在 `StaysOpen` 的值为 `True` 时，窗体最小化弹出框不会关闭的问题。  
+修复了 _TextBox_ 、 _PasswordBox_ 、 _ComboBoxHelper_ 等控件中，当 `HoverShadowColor` 和 `FocusedShadowColor` 都不为 `Null` 时，阴影会在控件已获得焦点、但鼠标未悬浮时消失的问题。  
+  
+### 新增
+新增了 _ComboBoxHelper_ 中的 `ItemsFontSize` 属性。该属性的值默认与 `FontSize` 属性的值绑定。  
+新增了 _ColorSelector_ 中的 `EditorPanelMargin` 属性。该属性可以用于调整下方编辑框和上方色彩选择区域的间距（之前，此间距的值为固定值 `15` ）。  
+新增了 _CelendarX_ 中的 `Mode` 属性，现在它支持选择 年月 或 仅年份 了。  
+新增了 _TimeSelector_ 中的 `Mode` 属性，现在它支持选择 时分 或 仅小时 了。  
+新增了 _DateTimePicker_ 中的 `Mode` 属性，现在它支持选择 年月 、 仅年份 、 时分 、 仅小时 了。  
+新增了 _IconHelper_ 中的 `HiddenOnNull` 属性。当此属性的值为 `True` ，且 `Icon` 属性的值为 `Null` 时， `Icon` 的容器仍然会保留占位。   
 
 ## 1.0.6
 
 ### 修复
-_2022/8/12_  
+_2022/8/12_   
 修复了 _RingProgressBar_ 的 `PercentStringFormat` 属性在初始化时不会生效的问题。  
 修复了 _SearchBox_ 、 _DropDown_ 中的子项无法使用 `DataContext` 的问题。  
 修复了 _SearchBox_ 中 `ItemClick` 事件 `ownerType` 参数错误的问题。  
