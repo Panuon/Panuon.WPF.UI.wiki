@@ -12,6 +12,17 @@
   
 ***
 
+## 1.1.5
+_2022/9/19_  
+  
+### 修复
+修复了 _MessageBoxX_ 中按下取消按钮时返回值为 `MessageBoxResult.No` 的问题。  
+修复了 _TabControlHelper_ 中 `HeaderPanelMargin` 属性类型错误的问题。  
+修复了 _GroupBoxHelper_ 中 `HeaderFontWeight` 属性绑定错误的问题。  
+  
+### 新增
+新增了 _WindowXModalDialog_ 中的 `DialogResult` 附加属性。此属性可以用于获取模态对话框的返回值。  
+
 ## 1.1.4.1
 _2022/9/8_  
   
