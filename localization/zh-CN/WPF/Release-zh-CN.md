@@ -16,14 +16,14 @@
 _2022/10/18_  
   
 ### 修改
-🌟_Carousel 轮播_ 的基类改为了 _ItemsControl_ 。现在，它支持绑定到 `Items` 属性了。  
+🌟 _Carousel 轮播_ 的基类改为了 _ItemsControl_ 。现在，它支持绑定到 `Items` 属性了。  
   
 ### 新增
 新增了 _MultiComboBox 多选下拉框_ 控件。你可以在 [wiki文档](https://github.com/PanuonGroup/Panuon.WPF.UI/wiki/MultiComboBox-zh-CN) 中找到示例。  
 `Panuon.WPF` 中新增了 _CornerRadiusAnimation 圆角动画_ 。该类型可以用于为 _CornerRadius_ 类型的属性执行动画。
   
 ### 即将提供的改进
-经过一系列的调整，Panuon.WPF.UI 已经准备好接纳主题系统了。带有 `蓝色-日间主题` 和 `蓝色-夜间主题` 两种主题的主题库 `Panuon.WPF.UI.Themes` 将在此版本之后发布。要准备使用主题库，请先更新到此版本。  
+经过一系列的调整，`Panuon.WPF.UI` 已经准备好接纳主题系统了。带有 `蓝色-日间主题` 和 `蓝色-夜间主题` 两种主题的主题库 `Panuon.WPF.UI.Themes` 将在此版本之后发布。要准备使用主题库，请先更新到此版本。  
 下一个版本将提供绝大多数控件的 `HoverCornerRadius` 、 `HoverBorderThickness` 属性。这允许鼠标悬浮时使用圆角和边框粗细动画。
   
 ## 1.1.5
