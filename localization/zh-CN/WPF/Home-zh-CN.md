@@ -45,6 +45,7 @@ Panuon.WPF.UI提供了数百个属性，使你能够方便地修改WPF中没有�
 ### 自定义控件
 [WindowX 窗体X](WindowX-zh-CN)  
 [Carousel 轮播](Carousel-zh-CN)  
+[MultiComboBox 多选下拉框](MultiComboBox-zh-CN)  
   
 ### 辅助类
 [WindowXCaption 窗体X标题栏辅助类](WindowXCaption-zh-CN)  
