@@ -60,14 +60,14 @@ _`BorderThickness`_ 属性的默认值为 `0,0,0,0`， _`Padding`_ 属性的默�
 ### _IsPending_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`False`  
-获取或设置重复按钮是否处于等待状态，等待状态下重复按钮的左侧将显示一个 _`Spinner`_ 控件，控件的样式可以使用 _`PendingSpinnerStyle`_ 属性控制。  
+获取或设置重复按钮是否处于等待状态，等待状态下重复按钮的左侧将显示一个 _`Spin`_ 控件，控件的样式可以使用 _`PendingSpinStyle`_ 属性控制。  
 `与旧版本不同，当 IsPending=True 时，重复按钮不会被禁用。若要实现该效果，可以通过在Style中添加Trigger的方式来实现。`  
   
   
-### _PendingSpinnerStyle_  
+### _PendingSpinStyle_  
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[PendingSpinnerStyle](#PendingSpinnerStyle)]_  
-获取或设置重复按钮处于等待状态时，显示的 _`Spinner`_ 控件的样式。有关此属性的使用方式，请查看[`示例2`](#示例2)。  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_[见资源键[PendingSpinStyle](#PendingSpinStyle)]_  
+获取或设置重复按钮处于等待状态时，显示的 _`Spin`_ 控件的样式。有关此属性的使用方式，请查看[`示例2`](#示例2)。  
   
   
 ### _ShadowColor_
@@ -129,16 +129,16 @@ _`BorderThickness`_ 属性的默认值为 `0,0,0,0`， _`Padding`_ 属性的默�
 有关如何使用资源键的更多内容, 请查看[命名与约定-资源键](Contract-zh-CN#资源键)。  
 一些无法从外部访问的属性已被隐去。  
 
-### _PendingSpinnerStyle_
+### _PendingSpinStyle_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_`{ComponentResourceKey ResourceId=PendingSpinnerStyle, TypeInTargetAssembly={x:Type pu:RepeatButtonHelper}}`_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_`{pu:RepeatButtonHelper.PendingSpinnerStyle}`_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_`{ComponentResourceKey ResourceId=PendingSpinStyle, TypeInTargetAssembly={x:Type pu:RepeatButtonHelper}}`_  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_`{pu:RepeatButtonHelper.PendingSpinStyle}`_  
 
-等待时 _`Spinner`_ 控件的样式。  
+等待时 _`Spin`_ 控件的样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=PendingSpinnerStyle, TypeInTargetAssembly={x:Type pu:RepeatButtonHelper}}"
-       TargetType="local:Spinner">
+<Style x:Key="{ComponentResourceKey ResourceId=PendingSpinStyle, TypeInTargetAssembly={x:Type pu:RepeatButtonHelper}}"
+       TargetType="local:Spin">
     <Setter Property="Margin"
             Value="0,0,5,0" />
     <Setter Property="GlyphBrush"
@@ -188,15 +188,15 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
               Foreground="#FFFFFF"
               pu:RepeatButtonHelper.IsPending="True"
               pu:RepeatButtonHelper.CornerRadius="4">
-    <pu:RepeatButtonHelper.PendingSpinnerStyle>
-        <Style TargetType="pu:Spinner"
-               BasedOn="{StaticResource {x:Static pu:RepeatButtonHelper.PendingSpinnerStyle}}">
+    <pu:RepeatButtonHelper.PendingSpinStyle>
+        <Style TargetType="pu:Spin"
+               BasedOn="{StaticResource {x:Static pu:RepeatButtonHelper.PendingSpinStyle}}">
             <Setter Property="Margin"
                     Value="0,0,10,0" />
-            <Setter Property="SpinnerStyle"
+            <Setter Property="SpinStyle"
                     Value="Ring2" />
         </Style>
-    </pu:RepeatButtonHelper.PendingSpinnerStyle>
+    </pu:RepeatButtonHelper.PendingSpinStyle>
 </RepeatButton>
 ```
 
