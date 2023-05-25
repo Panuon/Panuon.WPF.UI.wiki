@@ -97,7 +97,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 
 #### Step 2 继承样式或直接使用
 使用控件文档中提供的`概述 -> 独立资源样式键`。独立资源样式键通常为以下格式（以控件文档中提供的为准）：  
-`purs:StyleKeys.$TypeName$Style`  
+`pu:StyleKeys.$TypeName$Style`  
 上述格式中的 _`$TypeName$`_ 应当被替换为对应的原生控件名称，例如 _`Button`_ 、 _`TextBox`_ 等。  
 这是一个代码示例：
 
@@ -112,18 +112,18 @@ xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <Style x:Key="MyButtonStyle"
-       BasedOn="{StaticResource {x:Static purs:StyleKeys.ButtonStyle}}">
+       BasedOn="{StaticResource {x:Static pu:StyleKeys.ButtonStyle}}">
 </Style>
 ···
 
 <Button Style="{StaticResource MyButtonStyle}">
 </Button>
 
-<Button Style="{StaticResource {x:Static purs:StyleKeys.ButtonStyle}}">
+<Button Style="{StaticResource {x:Static pu:StyleKeys.ButtonStyle}}">
 </Button>
 ```
 
-`注意：使用ComboBox、ListBox、Menu等控件的样式时，需要额外引用对应的Item控件类型的资源字典，例如ComboBoxItem.xaml，并在控件的ItemContainerStyle属性中编写其Item的样式（继承purs:StyleKeys.XxxItemStyle）；ContextMenu控件除外。`  
+`注意：使用ComboBox、ListBox、Menu等控件的样式时，需要额外引用对应的Item控件类型的资源字典，例如ComboBoxItem.xaml，并在控件的ItemContainerStyle属性中编写其Item的样式（继承pu:StyleKeys.XxxItemStyle）；ContextMenu控件除外。`  
   
 ***
   
