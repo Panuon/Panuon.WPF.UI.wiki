@@ -101,15 +101,15 @@ _`PendingBox 等待框`_ 不会阻塞当前的进程。
 有关如何使用资源键的更多内容, 请查看[命名与约定-资源键](Contract-zh-CN#资源键)。  
 一些无法从外部访问的属性已被隐去。  
   
-### _CancelButtonStyle_
+### _CancelButtonStyleKey_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=CancelButtonStyle, TypeInTargetAssembly={x:Type pu:PendingBox}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:PendingBox.CancelButtonStyle}_  
+资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=CancelButtonStyleKey, TypeInTargetAssembly={x:Type pu:PendingBox}}_  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:PendingBox.CancelButtonStyleKey}_  
 
 等待框取消按钮的样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=CancelButtonStyle, TypeInTargetAssembly={x:Type pu:PendingBox}}"
+<Style x:Key="{ComponentResourceKey ResourceId=CancelButtonStyleKey, TypeInTargetAssembly={x:Type pu:PendingBox}}"
        TargetType="Button">
     <Setter Property="BorderThickness"
             Value="0" />
@@ -141,13 +141,13 @@ _`PendingBox 等待框`_ 不会阻塞当前的进程。
 
 ### _ContentTemplate_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=ContentTemplate, TypeInTargetAssembly={x:Type pu:PendingBox}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:PendingBox.ContentTemplate}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=ContentTemplateKey, TypeInTargetAssembly={x:Type pu:PendingBox}}_  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:PendingBox.ContentTemplateKey}_  
 
 等待框的内容模板。  
 
 ```
-<DataTemplate x:Key="{ComponentResourceKey ResourceId=ContentTemplate, TypeInTargetAssembly={x:Type pu:PendingBox}}">
+<DataTemplate x:Key="{ComponentResourceKey ResourceId=ContentTemplateKey, TypeInTargetAssembly={x:Type pu:PendingBox}}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -187,13 +187,13 @@ _`PendingBox 等待框`_ 不会阻塞当前的进程。
 
 ### _WindowStyle_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=WindowStyle, TypeInTargetAssembly={x:Type pu:PendingBox}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:PendingBox.WindowStyle}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;`{ComponentResourceKey ResourceId=WindowStyleKey, TypeInTargetAssembly={x:Type pu:PendingBox}}`  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;`{x:Static pu:PendingBox.WindowStyleKey}`  
 
 等待框窗体的样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=WindowXStyle, TypeInTargetAssembly={x:Type pu:PendingBox}}"
+<Style x:Key="{ComponentResourceKey ResourceId=WindowXStyleKey, TypeInTargetAssembly={x:Type pu:PendingBox}}"
        TargetType="pu:WindowX"
        BasedOn="{StaticResource {x:Static irs:StyleKeys.WindowXStyle}}">
     <Setter Property="pu:WindowXCaption.Buttons"
@@ -219,15 +219,15 @@ _`PendingBox 等待框`_ 不会阻塞当前的进程。
 </Style>
 ```
   
-### _SpinStyle_
+### _SpinStyleKey_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=WindowStyle, TypeInTargetAssembly={x:Type pu:PendingBox}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:PendingBox.WindowStyle}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;`{ComponentResourceKey ResourceId=SpinStyleKey, TypeInTargetAssembly={x:Type pu:PendingBox}}`  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;`{pu:PendingBox.SpinStyleKey}`  
 
 等待框 _Spin 控件_ 的样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=SpinStyle, TypeInTargetAssembly={x:Type pu:PendingBox}}"
+<Style x:Key="{ComponentResourceKey ResourceId=SpinStyleKey, TypeInTargetAssembly={x:Type pu:PendingBox}}"
        TargetType="pu:Spin">
     <Setter Property="Width"
             Value="50" />
@@ -256,7 +256,7 @@ var handler = PendingBox.Show(this, "正在执行...", "提示");
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:puconfig="clr-namespace:Panuon.WPF.UI.Configurations;assembly=Panuon.WPF.UI"
 ···
 
@@ -279,13 +279,13 @@ var handler = PendingBox.Show(this, "正在执行...", "提示", true, setting);
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <!--x:Key的值是任意的，没有特殊要求-->
 <pu:PendingBoxSettings x:Key="pendingSetting">
     <pu:PendingBoxSettings.SpinStyle>
-        <Style BasedOn="{StaticResource {ComponentResourceKey ResourceId=SpinStyle, TypeInTargetAssembly={x:Type pu:PendingBox}}}"
+        <Style BasedOn="{StaticResource {x:Static pu:PendingBox.SpinStyleKey}}"
                TargetType="pu:Spin">
             <Setter Property="SpinStyle"
                     Value="Ring2" />
@@ -295,7 +295,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
     </pu:PendingBoxSettings.SpinStyle>
     <pu:PendingBoxSettings.CancelButtonStyle>
         <!--注意：PendingBox.Settings.CreateOnNewThread为True时，不能使用Panuon.WPF.UI中提供的按钮样式-->
-        <Style BasedOn="{StaticResource {ComponentResourceKey ResourceId=CancelButtonStyle, TypeInTargetAssembly={x:Type pu:PendingBox}}}"
+        <Style BasedOn="{StaticResource {x:Static pu:PendingBox.CancelButtonStyleKey}}"
                TargetType="Button">
             <Setter Property="Background"
                     Value="#6CBCEA" />
@@ -319,14 +319,14 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <!--x:Key的值是任意的，没有特殊要求-->
 <pu:PendingBoxSettings x:Key="pendingSettings">
     <pu:PendingBoxSettings.WindowStyle>
         <Style TargetType="Window"
-               BasedOn="{StaticResource {x:Static pu:PendingBox.WindowStyle}}">
+               BasedOn="{StaticResource {x:Static pu:PendingBox.WindowStyleKey}}">
             <Setter Property="Padding"
                     Value="20,0,20,20" />
             <Setter Property="MinWidth"
@@ -353,7 +353,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
     </pu:PendingBoxSettings.WindowStyle>
     <pu:PendingBoxSettings.SpinStyle>
         <Style TargetType="pu:Spin"
-               BasedOn="{StaticResource {x:Static pu:PendingBox.SpinStyle}}">
+               BasedOn="{StaticResource {x:Static pu:PendingBox.SpinStyleKey}}">
             <Setter Property="SpinStyle"
                     Value="Ring2" />
             <Setter Property="Width"

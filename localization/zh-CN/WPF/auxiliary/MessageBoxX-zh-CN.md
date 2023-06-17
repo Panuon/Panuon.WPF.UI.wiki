@@ -12,7 +12,7 @@
 静态类  
   
 提供一系列属性和方法, 用于显示消息框。  
-_MessageBoxX_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使不引用 `Control.xaml` ，也可使用 _MessageBoxX_ 或自定义它的样式。
+_MessageBoxX_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使不引用 `Control.xaml` ，也可使用 _MessageBoxX 消息框X_ 或自定义它的样式。
 
 [滚动至示例](#示例)
   
@@ -106,15 +106,15 @@ _MessageBoxX_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使不引�
 
 ### _ButtonStyle_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=ButtonStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:MessageBoxX.ButtonStyle}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;`{ComponentResourceKey ResourceId=ButtonStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}`  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;`{pu:MessageBoxX.ButtonStyle}`  
 
 消息框按钮的样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=ButtonStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}"
+<Style x:Key="{ComponentResourceKey ResourceId=ButtonStyleKey, TypeInTargetAssembly={x:Type pu:MessageBoxX}}"
        TargetType="Button"
-       BasedOn="{StaticResource {x:Static purs:StyleKeys.ButtonStyle}}">
+       BasedOn="{StaticResource {x:Static pu:StyleKeys.ButtonStyleKey}}">
     <Setter Property="Height"
             Value="30" />
     <Setter Property="Padding"
@@ -133,13 +133,13 @@ _MessageBoxX_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使不引�
 
 ### _ContentTemplate_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=ContentTemplate, TypeInTargetAssembly={x:Type pu:MessageBoxX}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:MessageBoxX.ContentTemplate}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;`{ComponentResourceKey ResourceId=ContentTemplateKey, TypeInTargetAssembly={x:Type pu:MessageBoxX}}`  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;`{x:Static pu:MessageBoxX.ContentTemplateKey}`  
 
 消息框的内容模板。  
 
 ```
-<DataTemplate x:Key="{ComponentResourceKey ResourceId=ContentTemplate, TypeInTargetAssembly={x:Type pu:MessageBoxX}}">
+<DataTemplate x:Key="{ComponentResourceKey ResourceId=ContentTemplateKey, TypeInTargetAssembly={x:Type pu:MessageBoxX}}">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
@@ -183,15 +183,15 @@ _MessageBoxX_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使不引�
 
 ### _WindowXStyle_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=WindowXStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:MessageBoxX.WindowXStyle}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;`{ComponentResourceKey ResourceId=WindowXStyleKey, TypeInTargetAssembly={x:Type pu:MessageBoxX}}`  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;`{x:Static pu:MessageBoxX.WindowXStyleKey}`  
 
 消息框窗体的样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=WindowXStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}"
+<Style x:Key="{ComponentResourceKey ResourceId=WindowXStyleKey, TypeInTargetAssembly={x:Type pu:MessageBoxX}}"
        TargetType="pu:WindowX"
-       BasedOn="{StaticResource {x:Static irs:StyleKeys.WindowXStyle}}">
+       BasedOn="{StaticResource {x:Static irs:StyleKeys.WindowXStyleKey}}">
     <Setter Property="pu:WindowXCaption.Buttons"
             Value="Close" />
     <Setter Property="MinWidth"
@@ -235,7 +235,7 @@ MessageBoxX.Show(this, "你有一条新消息。", "提示", MessageBoxButton.OK
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:puconfig="clr-namespace:Panuon.WPF.UI.Configurations;assembly=Panuon.WPF.UI"
 ···
 
@@ -261,14 +261,14 @@ MessageBoxX.Show(this, "你有一条新消息。", "提示", MessageBoxButton.OK
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <!--x:Key的值是任意的，没有特殊要求-->
 <pu:MessageBoxXSettings x:Key="messageSetting">
     <pu:MessageBoxXSettings.WindowXStyle>
         <Style TargetType="pu:WindowX"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}}">
+               BasedOn="{StaticResource {x:Static pu:MessageBoxX.WindowXStyleKey}}">
             <Setter Property="SizeToContent"
                     Value="Manual" />
             <Setter Property="Width"
@@ -279,7 +279,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
     </pu:MessageBoxXSettings.WindowXStyle>
     <pu:MessageBoxXSettings.ButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=ButtonStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}}">
+               BasedOn="{StaticResource {x:Static pu:MessageBoxX.ButtonStyleKey}}">
             <Setter Property="pu:ButtonHelper.CornerRadius"
                     Value="4" />
             <Style.Triggers>
@@ -302,7 +302,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <!--x:Key的值是任意的，没有特殊要求-->
@@ -313,7 +313,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
                         CancelButtonContent="CANCEL">
     <pu:MessageBoxXSettings.WindowXStyle>
         <Style TargetType="pu:WindowX"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=WindowXStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}}">
+               BasedOn="{StaticResource {x:Static pu:MessageBoxX.WindowXStyleKey}}">
             <Setter Property="SizeToContent"
                     Value="Manual" />
             <Setter Property="Width"
@@ -330,7 +330,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
     </pu:MessageBoxXSettings.WindowXStyle>
     <pu:MessageBoxXSettings.ButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=ButtonStyle, TypeInTargetAssembly={x:Type pu:MessageBoxX}}}">
+               BasedOn="{StaticResource {x:Static pu:MessageBoxX.ButtonStyleKey}}">
             <Setter Property="pu:ButtonHelper.CornerRadius"
                     Value="4" />
             <Style.Triggers>
