@@ -11,7 +11,7 @@
 位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.WPF.UI/Helpers/PasswordBoxHelper.cs_  
 全局资源字典: &nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.WPF.UI;component/Styles/PasswordBox.xaml_  
 独立资源字典: &nbsp;&nbsp;&nbsp;&nbsp;_pack://application:,,,/Panuon.WPF.UI;component/Styles/PasswordBoxStyle.xaml_  
-独立资源样式键:&nbsp;&nbsp;&nbsp;&nbsp;_purs:StyleKeys.PasswordBoxStyle_  
+独立资源样式键:&nbsp;&nbsp;&nbsp;&nbsp;_pu:StyleKeys.PasswordBoxStyle_  
 静态类  
 
 提供一系列属性和方法, 用于自定义 _PasswordBox_ 控件的样式。  
@@ -41,18 +41,18 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
 
 ### _Icon_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框的图标。若要更改图标的间距、字体等属性，请查看[_`IconHelper`_ 辅助类](IconHelper-zh-CN)。  
 
 
 ### _Watermark_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框的水印内容。  
 
 
 ### _WatermarkForeground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;``(相较于Foreground属性较浅的颜色)`  
 获取或设置密码输入框水印文本的前景色彩画刷。  
 
@@ -64,69 +64,69 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
   
 
 ### _ShadowColor_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Color ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Color ?_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框的阴影颜色。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。若要更改阴影的模糊半径、深度等属性，请查看 [_`ShadowHelper`_ 辅助类](ShadowHelper-zh-CN)。  
   
   
 ### _HoverBackground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`(相较于Background属性较深的颜色)`  
 获取或设置密码输入框悬浮时的背景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _HoverForeground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框悬浮时的前景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
 `此属性仅支持支持纯色画刷（即SolidColorBrush）。如果设置为渐变画刷，将引发WPF内部错误。`  
   
   
 ### _HoverBorderBrush_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框悬浮时的边框色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
  
 
 ### _HoverShadowColor_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Color ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Color ?_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框悬浮时的阴影颜色。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。若要更改阴影的模糊半径、深度等属性，请查看 [_`ShadowHelper`_ 辅助类](ShadowHelper-zh-CN)。  
   
   
 ### _FocusedBackground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`(相较于Background属性更深的颜色)`  
 获取或设置密码输入框获得键盘焦点时的背景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _FocusedForeground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框获得键盘焦点时的前景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _FocusedBorderBrush_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框获得键盘焦点时的边框色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _FocusedBorderThickness_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Thickness ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Windows.Thickness ?_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框获得键盘焦点时的边框粗细。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
  
   
 ### _FocusedWatermarkForeground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框获得键盘焦点时水印文本的前景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
 
 ### _FocusedShadowColor_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Color ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Color ?_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置密码输入框获得键盘焦点时的阴影颜色。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。若要更改阴影的模糊半径、深度等属性，请查[_`ShadowHelper`_ 辅助类](ShadowHelper-zh-CN)。  
   
   
@@ -138,8 +138,8 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
   
 ### _ClearButtonStyle_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Style`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
-获取或设置用于清空密码输入框文本的 _`Button`_ 控件的样式。有关此属性的使用方式，请查看[`示例2`](#示例2)。  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
+获取或设置用于清空密码输入框文本的 _Button 按钮_ 控件的样式。有关此属性的使用方式，请查看[`示例2`](#示例2)。  
   
   
 ***
@@ -153,12 +153,12 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
 资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=ClearButtonStyle, TypeInTargetAssembly={x:Type pu:PasswordBoxHelper}}_  
 缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:PasswordBoxHelper.ClearButtonStyle}_  
 
-清空按钮的 _`Button`_ 控件样式。  
+清空按钮的 _Button 按钮_ 控件样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=ClearButtonStyle, TypeInTargetAssembly={x:Type local:PasswordBoxHelper}}"
+<Style x:Key="{ComponentResourceKey ResourceId=ClearButtonStyleKey, TypeInTargetAssembly={x:Type local:PasswordBoxHelper}}"
        TargetType="Button"
-       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyle}}">
+       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyleKey}}">
     <Setter Property="Margin"
             Value="0,0,5,0" />
     <Setter Property="Background"
@@ -185,7 +185,7 @@ _`HoverForeground`_ 附加属性仅支持纯色画刷（即 _`System.Media.Solid
 ### 示例1
 <img height="120" src="https://user-images.githubusercontent.com/23360265/151971937-f4db2913-1da3-41b3-90b0-7510627717b6.png"></img>
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <PasswordBox Height="40"
@@ -206,7 +206,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 ### 示例2
 <img height="100" src="https://user-images.githubusercontent.com/23360265/151974250-72713384-8036-4306-9331-38e65382c299.png"></img>
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
 ···
 
@@ -223,7 +223,7 @@ xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
              pu:PasswordBoxHelper.PlainButtonVisibility="VisibleOnFocused">
     <pu:PasswordBoxHelper.ClearButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {x:Static pu:PasswordBoxHelper.ClearButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:PasswordBoxHelper.ClearButtonStyleKey}}">
             <Setter Property="Content"
                     Value="&#xe933;" />
             <Setter Property="FontSize"
@@ -232,7 +232,7 @@ xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
     </pu:PasswordBoxHelper.ClearButtonStyle>
     <pu:PasswordBoxHelper.PlainButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {x:Static pu:PasswordBoxHelper.PlainButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:PasswordBoxHelper.PlainButtonStyleKey}}">
             <Setter Property="FontSize"
                     Value="16" />
         </Style>

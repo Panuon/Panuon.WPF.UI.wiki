@@ -6,7 +6,7 @@
 
 ## 概述
 
-类名:&nbsp;&nbsp;&nbsp;&nbsp;_`WindowX`_  
+类名:&nbsp;&nbsp;&nbsp;&nbsp;_WindowX 窗体X_  
 命名空间:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.WPF.UI_  
 位于:&nbsp;&nbsp;&nbsp;&nbsp;_SharedResources/Panuon.WPF.UI/Controls/WindowX.cs_  
 继承自:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Window`_, _`System.ComponentModel.INotifyPropertyChanged`_  
@@ -28,8 +28,8 @@
 
 ### 自定义样式提示
 _`InteropOwnersMask`_ 属性的默认值为 `True` , 父窗体的遮罩层将随当前窗体的打开或关闭同步发生变化。  
-_`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体失去阴影，或失去拖拽调整窗体大小的功能。在Net40中修改 _`WindowChrome.WindowChrome`_ , 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。要查看设置圆角后的效果，参见[示例4](#示例4)。  
-在使用 _`WindowX`_ 时，你的页面后端 `.xaml.cs` 中的窗体继承基类也要从 _`Window`_ 更改为 _`Panuon.WPF.UI.WindowX`_。否则将引发编译失败。  
+_WindowX 窗体X_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome.WindowChrome`_ 属性来定义窗体圆角（但这将使你的窗体失去阴影，或失去拖拽调整窗体大小的功能。在Net40中修改 _`WindowChrome.WindowChrome`_ , 你还需要引用 `xmlns:shell="http://schemas.microsoft.com/winfx/2006/xaml/presentation/shell"` 命名空间）。要查看设置圆角后的效果，参见[示例4](#示例4)。  
+在使用 _WindowX 窗体X_ 时，你的页面后端 `.xaml.cs` 中的窗体继承基类也要从 _`Window`_ 更改为 _`Panuon.WPF.UI.WindowX`_。否则将引发编译失败。  
   
 ***
   
@@ -72,14 +72,14 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
   
   
 ### _MaskBrush_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`#B3FFFFFF`  
 获取或设置窗体遮罩的色彩画刷。  
   
   
 ### _Overlayer_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置覆盖层的内容。覆盖层位于窗体遮罩之上。  
   
   
@@ -91,7 +91,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
   
 ### _Backstage_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Object`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置幕布层的内容。幕布层位于窗体内容与窗体遮罩之间。  
   
   
@@ -104,7 +104,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
 ### _InteropOwnersMask_
 类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Boolean`_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`True`  
-获取或设置是否自动与 _`Owner`_ 窗体的遮罩层进行交互。若父窗体为 _`WindowX`_ 类型：窗体打开时自动打开父窗体的窗体遮罩；窗体关闭时, 若父窗体没有其他的子窗体, 则自动关闭父窗体的窗体遮罩。  
+获取或设置是否自动与 _`Owner`_ 窗体的遮罩层进行交互。若父窗体为 _WindowX 窗体X_ 类型：窗体打开时自动打开父窗体的窗体遮罩；窗体关闭时, 若父窗体没有其他的子窗体, 则自动关闭父窗体的窗体遮罩。  
 
 
 ### _Effect_
@@ -195,7 +195,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
             xmlns:local="clr-namespace:WpfApplication"
-            xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+            xmlns:pu="https://opensource.panuon.com/wpf-ui"
             mc:Ignorable="d"
             Title="FooView"
             Height="250"
@@ -223,7 +223,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
             xmlns:local="clr-namespace:WpfApplication"
-            xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+            xmlns:pu="https://opensource.panuon.com/wpf-ui"
             mc:Ignorable="d"
             Title="FooView"
             Height="350"
@@ -293,7 +293,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
             xmlns:local="clr-namespace:WpfApplication"
-            xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+            xmlns:pu="https://opensource.panuon.com/wpf-ui"
             mc:Ignorable="d"
             Title="FooView"
             Height="350"
@@ -318,7 +318,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.HeaderTemplate>
     <pu:WindowXCaption.MinimizeButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {x:Static pu:WindowXCaption.MinimizeButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:WindowXCaption.MinimizeButtonStyleKey}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -329,7 +329,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.MinimizeButtonStyle>
     <pu:WindowXCaption.MaximizeButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {x:Static pu:WindowXCaption.MaximizeButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:WindowXCaption.MaximizeButtonStyleKey}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -340,7 +340,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
     </pu:WindowXCaption.MaximizeButtonStyle>
     <pu:WindowXCaption.CloseButtonStyle>
         <Style TargetType="Button"
-               BasedOn="{StaticResource {x:Static pu:WindowXCaption.CloseButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:WindowXCaption.CloseButtonStyleKey}}">
             <Setter Property="FontSize"
                     Value="14" />
             <Setter Property="pu:ButtonHelper.HoverBackground"
@@ -364,7 +364,7 @@ _`WindowX`_ 默认不支持圆角, 但你仍然可以通过修改 _`WindowChrome
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+            xmlns:pu="https://opensource.panuon.com/wpf-ui"
             xmlns:local="clr-namespace:WpfApplication"
             mc:Ignorable="d"
             Title="FooView"

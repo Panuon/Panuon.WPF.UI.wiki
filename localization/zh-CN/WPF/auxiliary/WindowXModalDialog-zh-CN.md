@@ -21,6 +21,7 @@
 该类型没有此内容。  
   
 ### 自定义样式提示
+该类型没有此内容。  
   
 ***
   
@@ -50,9 +51,9 @@
 窗体X的最小化按钮样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=ButtonStyle, TypeInTargetAssembly={x:Type pu:WindowXModalDialog}}"
+<Style x:Key="{ComponentResourceKey ResourceId=ButtonStyleKey, TypeInTargetAssembly={x:Type pu:WindowXModalDialog}}"
        TargetType="Button"
-       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyle}}">
+       BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyleKey}}">
     <Setter Property="Height"
             Value="35" />
     <Setter Property="Padding"

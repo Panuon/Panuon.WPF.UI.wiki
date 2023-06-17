@@ -30,7 +30,7 @@
 <img src="https://user-images.githubusercontent.com/23360265/222192670-871d5ffd-763e-4e5c-bac3-5990c9d12c1a.png"></img>
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
 ...
 
@@ -44,7 +44,7 @@ xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
                 ValueChanged="NumberInput_ValueChanged">
     <pu:NumberInput.UpDownButtonStyle>
         <Style TargetType="RepeatButton"
-               BasedOn="{StaticResource {x:Static pu:NumberInput.UpDownButtonStyle}}">
+               BasedOn="{StaticResource {x:Static pu:NumberInput.UpDownButtonStyleKey}}">
             <Style.Triggers>
                 <Trigger Property="Tag"
                          Value="Up">

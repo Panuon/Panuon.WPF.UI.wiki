@@ -25,7 +25,7 @@
 <img src="https://user-images.githubusercontent.com/23360265/222195830-8d07f457-77f7-4a7a-b72c-b6f6ec4545e7.png"></img>
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
 ...
 

@@ -97,61 +97,61 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使�
   
   
 ### _ShadowColor_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Color ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Color ?_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置通知项卡片的阴影颜色。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。若要更改阴影的模糊半径、深度等属性，请查看[_`ShadowHelper`_ 辅助类](ShadowHelper-zh-CN)。  
   
   
 ### _HoverBackground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`(相较于Background属性较深的颜色)`  
 获取或设置通知项卡片悬浮时的背景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _HoverForeground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置通知项卡片悬浮时的前景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _HoverBorderBrush_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置通知项卡片悬浮时的边框色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
  
 
 ### _HoverShadowColor_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Color ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Color ?_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置通知项卡片悬浮时的阴影颜色。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。若要更改阴影的模糊半径、深度等属性，请查看[_`ShadowHelper`_ 辅助类](ShadowHelper-zh-CN)。  
   
   
 ### _ClickBackground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;`(相较于Background属性更深的颜色)`  
 获取或设置通知项卡片点击时的背景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _ClickForeground_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置通知项卡片点击时的前景色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _ClickBorderBrush_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Brush`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Brush_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置通知项卡片点击时的边框色彩画刷。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _ClickBorderThickness_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Windows.Thickness ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Windows.Thickness ?_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置通知项卡片点击时的边框色彩粗细。此属性可以通过设置为 `Null` (在Xaml中为 `{x:Null}`)来取消效果。  
   
   
 ### _ClickEffect_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`Panuon.WPF.UI.ClickEffect`_  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_Panuon.WPF.UI.ClickEffect_  
 默认值:&nbsp;&nbsp;&nbsp;&nbsp;[`None`]&nbsp;/&nbsp;`Sink`&nbsp;/&nbsp;`Shake`  
 获取或设置通知项卡片的点击特效。`None` 表示没有点击特效，`Sink` 表示点击时下沉，`Shake` 表示点击时抖动。  
   
@@ -212,7 +212,7 @@ var handler = NoticeBox.Show("正在执行...", "提示", MessageBoxIcon.Info);
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:puconfig="clr-namespace:Panuon.WPF.UI.Configurations;assembly=Panuon.WPF.UI"
 ···
 
@@ -236,7 +236,7 @@ var handler = NoticeBox.Show("正在执行...", "提示", MessageBoxIcon.Info, t
 将以下定义放置在 `App.xaml` 中的 `ResourceDictionary` 中（或其他资源字典文件中，但要确保在 `App.xaml` 中引用，或通过 `cs代码` 装填到 `Application.Current.Resources.MergedDictionaries` 中）。如果不清楚如何放置，请下载源代码并查看 `Samples` 项目。  
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <!--x:Key的值是任意的，没有特殊要求-->

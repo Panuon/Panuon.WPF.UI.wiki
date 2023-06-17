@@ -29,7 +29,7 @@
 <img height="250" src="https://user-images.githubusercontent.com/23360265/196421201-07a5490c-8749-494e-ac2a-d7a95e6f6eab.png"></img>
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
 ...
 
@@ -42,7 +42,7 @@ xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
                   ItemsSelectedBackground="#226CBCEA">
     <pu:MultiComboBox.SelectionBoxItemLabelStyle>
         <Style TargetType="Label"
-               BasedOn="{StaticResource {x:Static pu:MultiComboBox.SelectionBoxItemLabelStyle}}">
+               BasedOn="{StaticResource {x:Static pu:MultiComboBox.SelectionBoxItemLabelStyleKey}}">
             <Setter Property="Foreground"
                     Value="#6CBCEA" />
             <Setter Property="Background"
@@ -55,7 +55,7 @@ xmlns:purs="clr-namespace:Panuon.WPF.UI.Resources;assembly=Panuon.WPF.UI"
     </pu:MultiComboBox.SelectionBoxItemLabelStyle>
     <pu:MultiComboBox.CheckBoxStyle>
         <Style TargetType="CheckBox"
-               BasedOn="{StaticResource {x:Static pu:MultiComboBox.CheckBoxStyle}}">
+               BasedOn="{StaticResource {x:Static pu:MultiComboBox.CheckBoxStyleKey}}">
             <Setter Property="Foreground"
                     Value="#F1F1F1" />
             <Setter Property="pu:CheckBoxHelper.BoxHeight"

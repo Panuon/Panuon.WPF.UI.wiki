@@ -77,8 +77,8 @@ Animation="Fade,Slide"
   
   
 ### _AutoPlayDuration_
-类型:&nbsp;&nbsp;&nbsp;&nbsp;_`System.Media.Color ?`_  
-默认值:&nbsp;&nbsp;&nbsp;&nbsp;`{Null}`  
+类型:&nbsp;&nbsp;&nbsp;&nbsp;_System.Media.Color ?_  
+默认值:&nbsp;&nbsp;&nbsp;&nbsp;_{Null}_  
 获取或设置自动播放的时间间隔。如果 _`IsCyclic`_ 的值为 `False` ，自动播放将在一轮循环结束后自动停止。  
   
   
@@ -148,12 +148,12 @@ Animation="Fade,Slide"
 资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=PageTurnButtonStyle, TypeInTargetAssembly={x:Type pu:Carousel}}_  
 缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:Carousel.PageTurnButtonStyle}_  
 
-翻页 _`RepeatButton 按钮`_ 控件的样式。  
+翻页 _RepeatButton 按钮_ 控件的样式。  
   
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=PageTurnButtonStyle, TypeInTargetAssembly={x:Type pu:Carousel}}"
+<Style x:Key="{ComponentResourceKey ResourceId=PageTurnButtonStyleKey, TypeInTargetAssembly={x:Type pu:Carousel}}"
        TargetType="RepeatButton"
-       BasedOn="{StaticResource {x:Static purs:StyleKeys.RepeatButtonStyle}}">
+       BasedOn="{StaticResource {x:Static pu:StyleKeys.RepeatButtonStyleKey}}">
     <Setter Property="Width"
             Value="40" />
     <Setter Property="Height"
@@ -171,7 +171,7 @@ Animation="Fade,Slide"
     <Setter Property="Foreground"
             Value="#FFFFFF" />
     <Setter Property="pu:RepeatButtonHelper.CornerRadius"
-            Value="{Binding ActualHeight, Converter={StaticResource {x:Static purs:ConverterKeys.DoubleDivideByConverter}}, ConverterParameter=2, RelativeSource={RelativeSource AncestorType=pu:Carousel}, Mode=OneWay}" />
+            Value="{Binding ActualHeight, Converter={StaticResource {x:Static pu:ConverterKeys.DoubleDivideByConverter}}, ConverterParameter=2, RelativeSource={RelativeSource AncestorType=pu:Carousel}, Mode=OneWay}" />
     <Setter Property="FontFamily"
             Value="/Panuon.WPF.UI;component/Resources/#PanuonIcon" />
     <Style.Triggers>
@@ -201,13 +201,13 @@ Animation="Fade,Slide"
   
 ### _IndicatorPaginationStyle_
 
-资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;_{ComponentResourceKey ResourceId=IndicatorPaginationStyle, TypeInTargetAssembly={x:Type pu:Carousel}}_  
-缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;_{pu:Carousel.IndicatorPaginationStyle}_  
+资源键全称:&nbsp;&nbsp;&nbsp;&nbsp;`{ComponentResourceKey ResourceId=IndicatorPaginationStyle, TypeInTargetAssembly={x:Type pu:Carousel}}`  
+缩略资源键:&nbsp;&nbsp;&nbsp;&nbsp;`{pu:Carousel.IndicatorPaginationStyle}`  
 
 指示器 _`Pagination 分页`_ 控件的样式。  
 
 ```
-<Style x:Key="{ComponentResourceKey ResourceId=IndicatorPaginationStyle, TypeInTargetAssembly={x:Type pu:Carousel}}"
+<Style x:Key="{ComponentResourceKey ResourceId=IndicatorPaginationStyleKey, TypeInTargetAssembly={x:Type pu:Carousel}}"
        TargetType="pu:Pagination">
     <Setter Property="Margin"
             Value="15" />
@@ -245,7 +245,7 @@ Animation="Fade,Slide"
 <img height="150" src="https://user-images.githubusercontent.com/23360265/177501506-b2a5f374-4dbe-4eaa-a83e-355a4f3d23b0.gif"></img>
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <pu:Carousel Width="500"
@@ -273,7 +273,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 <img height="150" src="https://user-images.githubusercontent.com/23360265/177503285-e3f1266b-f59a-4726-8148-d34fd58aa5db.gif"></img>
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <pu:Carousel Width="500"
@@ -286,7 +286,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
              TextBlock.TextAlignment="Center">
     <pu:Carousel.IndicatorPaginationStyle>
         <Style TargetType="pu:Pagination"
-               BasedOn="{StaticResource {x:Static pu:Carousel.IndicatorPaginationStyle}}">
+               BasedOn="{StaticResource {x:Static pu:Carousel.IndicatorPaginationStyleKey}}">
             <Setter Property="ItemsWidth"
                     Value="30" />
             <Setter Property="ItemsHeight"
@@ -314,7 +314,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
 <img height="150" src="https://user-images.githubusercontent.com/23360265/177506880-b5e09d25-7b99-4a64-b75f-9ec4a1feaa4b.gif"></img>
 
 ```
-xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
+xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
 <pu:Carousel Width="500"
@@ -327,7 +327,7 @@ xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI"
              TextBlock.TextAlignment="Center">
     <pu:Carousel.IndicatorPaginationStyle>
         <Style TargetType="pu:Pagination"
-               BasedOn="{StaticResource {x:Static pu:Carousel.IndicatorPaginationStyle}}">
+               BasedOn="{StaticResource {x:Static pu:Carousel.IndicatorPaginationStyleKey}}">
             <Setter Property="ItemsWidth"
                     Value="NaN" />
             <Setter Property="ItemsHeight"
