@@ -1,7 +1,7 @@
 # NoticeBox 通知
 [返回目录](Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.1.12`_ 或更新的版本  
 
 
 ## 概述
@@ -171,24 +171,15 @@ _NoticeBox 通知_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使�
 ```
 <Style x:Key="{ComponentResourceKey ResourceId=NoticeBoxItemStyle, TypeInTargetAssembly={x:Type pu:NoticeBox}}"
        TargetType="pu:NoticeBoxItem">
-    <Setter Property="pu:IconHelper.FontFamily"
-            Value="{Binding IconFontFamily, Source={x:Static pu:GlobalSettings.Setting}}" />
-    <Setter Property="pu:IconHelper.FontSize"
-            Value="{Binding IconFontSize, Source={x:Static pu:GlobalSettings.Setting}}" />
-    <Setter Property="FontFamily"
-            Value="{Binding FontFamily, Source={x:Static pu:GlobalSettings.Setting}}" />
-    <Setter Property="FontSize"
-            Value="{Binding FontSize, Source={x:Static pu:GlobalSettings.Setting}}" />
-    <Setter Property="Width"
-            Value="350" />
-    <Setter Property="Height"
-            Value="150" />
-    <Setter Property="ClickEffect"
-            Value="Sink" />
-    <Setter Property="VerticalContentAlignment"
-            Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment"
-            Value="Stretch" />
+    <Setter Property="pu:IconHelper.FontFamily" Value="{Binding IconFontFamily, Source={x:Static pu:GlobalSettings.Setting}}" />
+    <Setter Property="pu:IconHelper.FontSize" Value="{Binding IconFontSize, Source={x:Static pu:GlobalSettings.Setting}}" />
+    <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static pu:GlobalSettings.Setting}}" />
+    <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static pu:GlobalSettings.Setting}}" />
+    <Setter Property="Width" Value="350" />
+    <Setter Property="Height" Value="150" />
+    <Setter Property="ClickEffect" Value="Sink" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
 </Style>
 ```
   
@@ -216,9 +207,7 @@ xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:puconfig="clr-namespace:Panuon.WPF.UI.Configurations;assembly=Panuon.WPF.UI"
 ···
 
-<puconfig:NoticeBoxSetting x:Key="CustomNoticeSetting"
-                           AnimationEase="CircleOut"
-                           AnimationDuration="0:0:1.5" />
+<puconfig:NoticeBoxSetting x:Key="CustomNoticeSetting" AnimationEase="CircleOut" AnimationDuration="0:0:1.5" />
 ```
 
 ```
@@ -239,24 +228,27 @@ var handler = NoticeBox.Show("正在执行...", "提示", MessageBoxIcon.Info, t
 xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
-<!--x:Key的值是任意的，没有特殊要求-->
-<pu:NoticeBoxSettings x:Key="noticeSetting"
-                      AnimationDuration="0:0:1"
-                      AnimationEase="CubicInOut">
-    <pu:NoticeBoxSettings.NoticeBoxItemStyle>
-        <Style TargetType="pu:NoticeBoxItem"
-               BasedOn="{StaticResource {ComponentResourceKey ResourceId=NoticeBoxItemStyle, TypeInTargetAssembly={x:Type pu:NoticeBox}}}">
-            <Setter Property="Background"
-                    Value="#1E1E1E" />
-            <Setter Property="BorderBrush"
-                    Value="#4E4E4E" />
-            <Setter Property="Foreground"
-                    Value="White" />
-            <Setter Property="ClickEffect"
-                    Value="None" />
-        </Style>
-    </pu:NoticeBoxSettings.NoticeBoxItemStyle>
-</pu:NoticeBoxSettings>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:pu="https://opensource.panuon.com/wpf-ui">
+    <!--注意，出于某种未知的原因，无论是否在App.xaml中直接定义，都需要在根资源字典中再嵌套一层资源字典。-->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+            <!--x:Key的值是任意的，没有特殊要求-->
+            <pu:NoticeBoxSettings x:Key="noticeSetting" AnimationDuration="0:0:1" AnimationEase="CubicInOut">
+                <pu:NoticeBoxSettings.NoticeBoxItemStyle>
+                    <Style TargetType="pu:NoticeBoxItem"
+                           BasedOn="{StaticResource {ComponentResourceKey ResourceId=NoticeBoxItemStyle, TypeInTargetAssembly={x:Type pu:NoticeBox}}}">
+                        <Setter Property="Background" Value="#1E1E1E" />
+                        <Setter Property="BorderBrush" Value="#4E4E4E" />
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="ClickEffect" Value="None" />
+                    </Style>
+                </pu:NoticeBoxSettings.NoticeBoxItemStyle>
+            </pu:NoticeBoxSettings>
+        </ResourceDictionary>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
 ```
   
 ```

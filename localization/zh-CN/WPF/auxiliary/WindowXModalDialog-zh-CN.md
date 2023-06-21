@@ -1,7 +1,7 @@
 # WindowXCaption 窗体X模态对话框辅助类
 [返回目录](Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.1.12`_ 或更新的版本  
 
 
 ## 概述

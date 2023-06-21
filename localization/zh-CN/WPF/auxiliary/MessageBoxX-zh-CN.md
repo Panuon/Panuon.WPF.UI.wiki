@@ -1,7 +1,7 @@
 # MessageBoxX 消息框X
 [返回目录](Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.1.12`_ 或更新的版本  
 
 
 ## 概述
@@ -264,36 +264,43 @@ MessageBoxX.Show(this, "你有一条新消息。", "提示", MessageBoxButton.OK
 xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
-<!--x:Key的值是任意的，没有特殊要求-->
-<pu:MessageBoxXSettings x:Key="messageSetting">
-    <pu:MessageBoxXSettings.WindowXStyle>
-        <Style TargetType="pu:WindowX"
-               BasedOn="{StaticResource {x:Static pu:MessageBoxX.WindowXStyleKey}}">
-            <Setter Property="SizeToContent"
-                    Value="Manual" />
-            <Setter Property="Width"
-                    Value="400" />
-            <Setter Property="Height"
-                    Value="200" />
-        </Style>
-    </pu:MessageBoxXSettings.WindowXStyle>
-    <pu:MessageBoxXSettings.ButtonStyle>
-        <Style TargetType="Button"
-               BasedOn="{StaticResource {x:Static pu:MessageBoxX.ButtonStyleKey}}">
-            <Setter Property="pu:ButtonHelper.CornerRadius"
-                    Value="4" />
-            <Style.Triggers>
-                <Trigger Property="IsDefault"
-                         Value="True">
-                    <Setter Property="Foreground"
-                            Value="#FFFFFF" />
-                    <Setter Property="Background"
-                            Value="#80BEE8" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-    </pu:MessageBoxXSettings.ButtonStyle>
-</pu:MessageBoxXSettings>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:pu="https://opensource.panuon.com/wpf-ui">
+    <!--注意，出于某种未知的原因，无论是否在App.xaml中直接定义，都需要在根资源字典中再嵌套一层资源字典。-->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+            <!--x:Key的值是任意的，没有特殊要求-->
+            <pu:MessageBoxXSettings x:Key="messageSetting">
+                <pu:MessageBoxXSettings.WindowXStyle>
+                    <Style TargetType="pu:WindowX" BasedOn="{StaticResource {x:Static pu:MessageBoxX.WindowXStyleKey}}">
+                        <Setter Property="SizeToContent"
+                                Value="Manual" />
+                        <Setter Property="Width"
+                                Value="400" />
+                        <Setter Property="Height"
+                                Value="200" />
+                    </Style>
+                </pu:MessageBoxXSettings.WindowXStyle>
+                <pu:MessageBoxXSettings.ButtonStyle>
+                    <Style TargetType="Button" BasedOn="{StaticResource {x:Static pu:MessageBoxX.ButtonStyleKey}}">
+                        <Setter Property="pu:ButtonHelper.CornerRadius"
+                                Value="4" />
+                        <Style.Triggers>
+                            <Trigger Property="IsDefault"
+                                     Value="True">
+                                <Setter Property="Foreground"
+                                        Value="#FFFFFF" />
+                                <Setter Property="Background"
+                                        Value="#80BEE8" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </pu:MessageBoxXSettings.ButtonStyle>
+            </pu:MessageBoxXSettings>
+        </ResourceDictionary>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
 ```
 
 ### 示例4
@@ -305,89 +312,69 @@ xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
-<!--x:Key的值是任意的，没有特殊要求-->
-<pu:MessageBoxXSettings x:Key="messageSetting"
-                        OKButtonContent="OK"
-                        YesButtonContent="YES"
-                        NoButtonContent="NO"
-                        CancelButtonContent="CANCEL">
-    <pu:MessageBoxXSettings.WindowXStyle>
-        <Style TargetType="pu:WindowX"
-               BasedOn="{StaticResource {x:Static pu:MessageBoxX.WindowXStyleKey}}">
-            <Setter Property="SizeToContent"
-                    Value="Manual" />
-            <Setter Property="Width"
-                    Value="400" />
-            <Setter Property="Height"
-                    Value="250" />
-            <Setter Property="Background"
-                    Value="#1E1E1E" />
-            <Setter Property="Foreground"
-                    Value="#FFFFFF" />
-            <Setter Property="pu:WindowXModalDialog.ButtonPanelHorizontalAlignment"
-                    Value="Center" />
-        </Style>
-    </pu:MessageBoxXSettings.WindowXStyle>
-    <pu:MessageBoxXSettings.ButtonStyle>
-        <Style TargetType="Button"
-               BasedOn="{StaticResource {x:Static pu:MessageBoxX.ButtonStyleKey}}">
-            <Setter Property="pu:ButtonHelper.CornerRadius"
-                    Value="4" />
-            <Style.Triggers>
-                <Trigger Property="IsDefault"
-                         Value="True">
-                    <Setter Property="Foreground"
-                            Value="#FFFFFF" />
-                    <Setter Property="Background"
-                            Value="#80BEE8" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-    </pu:MessageBoxXSettings.ButtonStyle>
-    <pu:MessageBoxXSettings.ContentTemplate>
-        <DataTemplate>
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition />
-                </Grid.RowDefinitions>
-                <pu:StateControl CurrentState="{Binding MessageBoxIcon}"
-                                 HorizontalAlignment="Center"
-                                 Margin="0,10,0,10"
-                                 FontSize="80"
-                                 FontFamily="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon">
-                    <pu:StateItem State="Info">
-                        <TextBlock Foreground="#80BEE8"
-                                   Text="&#xe92f;" />
-                    </pu:StateItem>
-                    <pu:StateItem State="Question">
-                        <TextBlock Foreground="#80BEE8"
-                                   Text="&#xe937;" />
-                    </pu:StateItem>
-                    <pu:StateItem State="Warning">
-                        <TextBlock Foreground="#F9D01A"
-                                   Text="&#xe931;" />
-                    </pu:StateItem>
-                    <pu:StateItem State="Error">
-                        <TextBlock Foreground="#FF5656"
-                                   Text="&#xe933;" />
-                    </pu:StateItem>
-                    <pu:StateItem State="Success">
-                        <TextBlock Foreground="#75CD43"
-                                   Text="&#xe935;" />
-                    </pu:StateItem>
-                </pu:StateControl>
-                <TextBox Grid.Row="1"
-                         Text="{Binding Message}"
-                         Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}"
-                         TextWrapping="Wrap"
-                         Background="Transparent"
-                         BorderThickness="0"
-                         HorizontalContentAlignment="Center" />
-            </Grid>
-        </DataTemplate>
-    </pu:MessageBoxXSettings.ContentTemplate>
-</pu:MessageBoxXSettings>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:pu="https://opensource.panuon.com/wpf-ui">
+    <!--注意，出于某种未知的原因，无论是否在App.xaml中直接定义，都需要在根资源字典中再嵌套一层资源字典。-->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+            <!--x:Key的值是任意的，没有特殊要求-->
+            <pu:MessageBoxXSettings x:Key="messageSetting" OKButtonContent="OK" YesButtonContent="YES" NoButtonContent="NO" CancelButtonContent="CANCEL">
+                <pu:MessageBoxXSettings.WindowXStyle>
+                    <Style TargetType="pu:WindowX" BasedOn="{StaticResource {x:Static pu:MessageBoxX.WindowXStyleKey}}">
+                        <Setter Property="SizeToContent" Value="Manual" />
+                        <Setter Property="Width" Value="400" />
+                        <Setter Property="Height" Value="250" />
+                        <Setter Property="Background" Value="#1E1E1E" />
+                        <Setter Property="Foreground" Value="#FFFFFF" />
+                        <Setter Property="pu:WindowXModalDialog.ButtonPanelHorizontalAlignment" Value="Center" />
+                    </Style>
+                </pu:MessageBoxXSettings.WindowXStyle>
+                <pu:MessageBoxXSettings.ButtonStyle>
+                    <Style TargetType="Button" BasedOn="{StaticResource {x:Static pu:MessageBoxX.ButtonStyleKey}}">
+                        <Setter Property="pu:ButtonHelper.CornerRadius" Value="4" />
+                        <Style.Triggers>
+                            <Trigger Property="IsDefault" Value="True">
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                                <Setter Property="Background" Value="#80BEE8" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </pu:MessageBoxXSettings.ButtonStyle>
+                <pu:MessageBoxXSettings.ContentTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <pu:StateControl CurrentState="{Binding MessageBoxIcon}" HorizontalAlignment="Center" Margin="0,10,0,10" FontSize="80"
+                                             FontFamily="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon">
+                                <pu:StateItem State="Info">
+                                    <TextBlock Foreground="#80BEE8" Text="&#xe92f;" />
+                                </pu:StateItem>
+                                <pu:StateItem State="Question">
+                                    <TextBlock Foreground="#80BEE8" Text="&#xe937;" />
+                                </pu:StateItem>
+                                <pu:StateItem State="Warning">
+                                    <TextBlock Foreground="#F9D01A" Text="&#xe931;" />
+                                </pu:StateItem>
+                                <pu:StateItem State="Error">
+                                    <TextBlock Foreground="#FF5656" Text="&#xe933;" />
+                                </pu:StateItem>
+                                <pu:StateItem State="Success">
+                                    <TextBlock Foreground="#75CD43" Text="&#xe935;" />
+                                </pu:StateItem>
+                            </pu:StateControl>
+                            <TextBox Grid.Row="1" Text="{Binding Message}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}"
+                                     TextWrapping="Wrap" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </pu:MessageBoxXSettings.ContentTemplate>
+            </pu:MessageBoxXSettings>
+        </ResourceDictionary>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
 ```
   
 ```

@@ -1,7 +1,7 @@
 # Toast 弹出消息
 [返回目录](Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.1.12`_ 或更新的版本  
 
 
 ## 概述
@@ -90,32 +90,19 @@ _Toast 弹出消息_ 不依赖任何 `Panuon.WPF.UI` 中的资源字典，即使
 <Style x:Key="{ComponentResourceKey ResourceId=LabelStyleKey, TypeInTargetAssembly={x:Type local:Toast}}"
        TargetType="Label"
        BasedOn="{StaticResource {x:Static rs:StyleKeys.LabelStyle}}">
-    <Setter Property="local:IconHelper.FontFamily"
-            Value="{Binding IconFontFamily, Source={x:Static local:GlobalSettings.Setting}}" />
-    <Setter Property="local:IconHelper.FontSize"
-            Value="{Binding IconFontSize, Source={x:Static local:GlobalSettings.Setting}}" />
-    <Setter Property="local:ShadowHelper.BlurRadius"
-            Value="25" />
-    <Setter Property="FontFamily"
-            Value="{Binding FontFamily, Source={x:Static local:GlobalSettings.Setting}}" />
-    <Setter Property="FontSize"
-            Value="{Binding FontSize, Source={x:Static local:GlobalSettings.Setting}}" />
-    <Setter Property="MaxWidth"
-            Value="350" />
-    <Setter Property="VerticalContentAlignment"
-            Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment"
-            Value="Stretch" />
-    <Setter Property="Padding"
-            Value="15,7" />
-    <Setter Property="Background"
-            Value="Black" />
-    <Setter Property="Foreground"
-            Value="White" />
-    <Setter Property="local:LabelHelper.CornerRadius"
-            Value="2" />
-    <Setter Property="local:LabelHelper.ShadowColor"
-            Value="Gray" />
+    <Setter Property="local:IconHelper.FontFamily" Value="{Binding IconFontFamily, Source={x:Static local:GlobalSettings.Setting}}" />
+    <Setter Property="local:IconHelper.FontSize" Value="{Binding IconFontSize, Source={x:Static local:GlobalSettings.Setting}}" />
+    <Setter Property="local:ShadowHelper.BlurRadius" Value="25" />
+    <Setter Property="FontFamily" Value="{Binding FontFamily, Source={x:Static local:GlobalSettings.Setting}}" />
+    <Setter Property="FontSize" Value="{Binding FontSize, Source={x:Static local:GlobalSettings.Setting}}" />
+    <Setter Property="MaxWidth" Value="350" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="15,7" />
+    <Setter Property="Background" Value="Black" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="local:LabelHelper.CornerRadius" Value="2" />
+    <Setter Property="local:LabelHelper.ShadowColor" Value="Gray" />
 </Style>
 ```
 
@@ -146,24 +133,27 @@ xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:puconfig="clr-namespace:Panuon.WPF.UI.Configurations;assembly=Panuon.WPF.UI"
 ···
 
-<pu:ToastSettings x:Key="toastSetting"
-                  Spacing="25">
-    <pu:ToastSettings.LabelStyle>
-        <Style TargetType="Label"
-               BasedOn="{StaticResource {x:Static pu:Toast.LabelStyleKey}}">
-            <Setter Property="Background"
-                    Value="#80BEE8" />
-            <Setter Property="Foreground"
-                    Value="#FFFFFF" />
-            <Setter Property="pu:LabelHelper.CornerRadius"
-                    Value="15" />
-            <Setter Property="pu:LabelHelper.ShadowColor"
-                    Value="#80BEE8" />
-            <Setter Property="pu:ShadowHelper.Opacity"
-                    Value="0.5" />
-        </Style>
-    </pu:ToastSettings.LabelStyle>
-</pu:ToastSettings>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:pu="https://opensource.panuon.com/wpf-ui">
+    <!--注意，出于某种未知的原因，无论是否在App.xaml中直接定义，都需要在根资源字典中再嵌套一层资源字典。-->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+            <!--x:Key的值是任意的，没有特殊要求-->
+            <pu:ToastSettings x:Key="toastSetting" Spacing="25">
+                <pu:ToastSettings.LabelStyle>
+                    <Style TargetType="Label" BasedOn="{StaticResource {x:Static pu:Toast.LabelStyleKey}}">
+                        <Setter Property="Background" Value="#80BEE8" />
+                        <Setter Property="Foreground" Value="#FFFFFF" />
+                        <Setter Property="pu:LabelHelper.CornerRadius" Value="15" />
+                        <Setter Property="pu:LabelHelper.ShadowColor" Value="#80BEE8" />
+                        <Setter Property="pu:ShadowHelper.Opacity" Value="0.5" />
+                    </Style>
+                </pu:ToastSettings.LabelStyle>
+            </pu:ToastSettings>
+        </ResourceDictionary>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
 ```
 
 ```

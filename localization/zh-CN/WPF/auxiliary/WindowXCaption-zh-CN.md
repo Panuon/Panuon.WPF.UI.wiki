@@ -1,7 +1,7 @@
 # WindowXCaption 窗体X标题栏辅助类
 [返回目录](Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.1.12`_ 或更新的版本  
 
 
 ## 概述
@@ -217,34 +217,20 @@ _`WindowXCaption.Background`_ 附加属性默认与窗体的 _`Background`_ 属�
 <Style x:Key="{ComponentResourceKey ResourceId=MinimizeButtonStyleKey, TypeInTargetAssembly={x:Type pu:WindowXCaption}}"
        TargetType="Button"
        BasedOn="{StaticResource {x:Static rs:StyleKeys.ButtonStyleKey}}">
-    <Setter Property="Background"
-            Value="Transparent" />
-    <Setter Property="pu:ButtonHelper.HoverBackground"
-            Value="#D64343" />
-    <Setter Property="pu:ButtonHelper.HoverForeground"
-            Value="White" />
-    <Setter Property="VerticalAlignment"
-            Value="Top" />
-    <Setter Property="HorizontalAlignment"
-            Value="Right" />
-    <Setter Property="Foreground"
-            Value="{Binding Path=(pu:WindowXCaption.Foreground), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
-    <Setter Property="Height"
-            Value="{Binding Path=(pu:WindowXCaption.Height), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
-    <Setter Property="Width"
-            Value="{Binding Path=(pu:WindowXCaption.Height), Converter={StaticResource {x:Static pu:ConverterKeys.DoublePlusConverter}}, ConverterParameter=5,RelativeSource={RelativeSource AncestorType=pu:WindowX},Mode=OneWay}" />
-    <Setter Property="MaxHeight"
-            Value="35" />
-    <Setter Property="MaxWidth"
-            Value="40" />
-    <Setter Property="Padding"
-            Value="0" />
-    <Setter Property="FontFamily"
-            Value="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon" />
-    <Setter Property="FontSize"
-            Value="{Binding FontSize, Converter={StaticResource {x:Static pu:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
-    <Setter Property="Content"
-            Value="&#xe92d;" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="pu:ButtonHelper.HoverBackground" Value="#D64343" />
+    <Setter Property="pu:ButtonHelper.HoverForeground" Value="White" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="Foreground" Value="{Binding Path=(pu:WindowXCaption.Foreground), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
+    <Setter Property="Height" Value="{Binding Path=(pu:WindowXCaption.Height), RelativeSource={RelativeSource AncestorType=pu:WindowX}, Mode=OneWay}" />
+    <Setter Property="Width" Value="{Binding Path=(pu:WindowXCaption.Height), Converter={StaticResource {x:Static pu:ConverterKeys.DoublePlusConverter}}, ConverterParameter=5,RelativeSource={RelativeSource AncestorType=pu:WindowX},Mode=OneWay}" />
+    <Setter Property="MaxHeight" Value="35" />
+    <Setter Property="MaxWidth" Value="40" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FontFamily" Value="/Panuon.WPF.UI;component/Resources/Fonts/#PanuonIcon" />
+    <Setter Property="FontSize" Value="{Binding FontSize, Converter={StaticResource {x:Static pu:ConverterKeys.DoublePlusConverter}}, ConverterParameter=4, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+    <Setter Property="Content" Value="&#xe92d;" />
 </Style>
 ```
   

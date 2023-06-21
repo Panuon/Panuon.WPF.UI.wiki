@@ -1,7 +1,7 @@
 # PendingBox 等待框
 [返回目录](Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.1.12`_ 或更新的版本  
 
 
 ## 概述
@@ -229,10 +229,8 @@ _`PendingBox 等待框`_ 不会阻塞当前的进程。
 ```
 <Style x:Key="{ComponentResourceKey ResourceId=SpinStyleKey, TypeInTargetAssembly={x:Type pu:PendingBox}}"
        TargetType="pu:Spin">
-    <Setter Property="Width"
-            Value="50" />
-    <Setter Property="Height"
-            Value="50" />
+    <Setter Property="Width" Value="50" />
+    <Setter Property="Height" Value="50" />
 </Style>
 ```
   
@@ -282,35 +280,37 @@ var handler = PendingBox.Show(this, "正在执行...", "提示", true, setting);
 xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
-<!--x:Key的值是任意的，没有特殊要求-->
-<pu:PendingBoxSettings x:Key="pendingSetting">
-    <pu:PendingBoxSettings.SpinStyle>
-        <Style BasedOn="{StaticResource {x:Static pu:PendingBox.SpinStyleKey}}"
-               TargetType="pu:Spin">
-            <Setter Property="SpinStyle"
-                    Value="Ring2" />
-            <Setter Property="GlyphBrush"
-                    Value="#6CBCEA" />
-        </Style>
-    </pu:PendingBoxSettings.SpinStyle>
-    <pu:PendingBoxSettings.CancelButtonStyle>
-        <!--注意：PendingBox.Settings.CreateOnNewThread为True时，不能使用Panuon.WPF.UI中提供的按钮样式-->
-        <Style BasedOn="{StaticResource {x:Static pu:PendingBox.CancelButtonStyleKey}}"
-               TargetType="Button">
-            <Setter Property="Background"
-                    Value="#6CBCEA" />
-            <Setter Property="Foreground"
-                    Value="White" />
-            <Style.Triggers>
-                <Trigger Property="IsPressed"
-                         Value="True">
-                    <Setter Property="Background"
-                            Value="#6CABEA" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-    </pu:PendingBoxSettings.CancelButtonStyle>
-</pu:PendingBoxSettings>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:pu="https://opensource.panuon.com/wpf-ui">
+    <!--注意，出于某种未知的原因，无论是否在App.xaml中直接定义，都需要在根资源字典中再嵌套一层资源字典。-->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+            <!--x:Key的值是任意的，没有特殊要求-->
+            <pu:PendingBoxSettings x:Key="pendingSetting">
+                <pu:PendingBoxSettings.SpinStyle>
+                    <Style BasedOn="{StaticResource {x:Static pu:PendingBox.SpinStyleKey}}" TargetType="pu:Spin">
+                        <Setter Property="SpinStyle" Value="Ring2" />
+                        <Setter Property="GlyphBrush" Value="#6CBCEA" />
+                    </Style>
+                </pu:PendingBoxSettings.SpinStyle>
+                <pu:PendingBoxSettings.CancelButtonStyle>
+                    <!--注意：PendingBox.Settings.CreateOnNewThread为True时，不能使用Panuon.WPF.UI中提供的按钮样式-->
+                    <Style BasedOn="{StaticResource {x:Static pu:PendingBox.CancelButtonStyleKey}}"
+                           TargetType="Button">
+                        <Setter Property="Background" Value="#6CBCEA" />
+                        <Setter Property="Foreground" Value="White" />
+                        <Style.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#6CABEA" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </pu:PendingBoxSettings.CancelButtonStyle>
+            </pu:PendingBoxSettings>
+        </ResourceDictionary>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
 ```
 
 ### 示例4
@@ -322,79 +322,59 @@ xmlns:pu="https://opensource.panuon.com/wpf-ui"
 xmlns:pu="https://opensource.panuon.com/wpf-ui"
 ···
 
-<!--x:Key的值是任意的，没有特殊要求-->
-<pu:PendingBoxSettings x:Key="pendingSettings">
-    <pu:PendingBoxSettings.WindowStyle>
-        <Style TargetType="Window"
-               BasedOn="{StaticResource {x:Static pu:PendingBox.WindowStyleKey}}">
-            <Setter Property="Padding"
-                    Value="20,0,20,20" />
-            <Setter Property="MinWidth"
-                    Value="300" />
-            <Setter Property="MinHeight"
-                    Value="180" />
-            <Setter Property="MaxWidth"
-                    Value="300" />
-            <Setter Property="MaxHeight"
-                    Value="180" />
-            <Setter Property="SizeToContent"
-                    Value="Manual" />
-            <Setter Property="Foreground"
-                    Value="White" />
-            <Setter Property="pu:WindowXCaption.Background"
-                    Value="Transparent" />
-            <Setter Property="BorderBrush"
-                    Value="Gray" />
-            <Setter Property="BorderThickness"
-                    Value="1" />
-            <Setter Property="Background"
-                    Value="#1E1E1E" />
-        </Style>
-    </pu:PendingBoxSettings.WindowStyle>
-    <pu:PendingBoxSettings.SpinStyle>
-        <Style TargetType="pu:Spin"
-               BasedOn="{StaticResource {x:Static pu:PendingBox.SpinStyleKey}}">
-            <Setter Property="SpinStyle"
-                    Value="Ring2" />
-            <Setter Property="Width"
-                    Value="50" />
-            <Setter Property="Height"
-                    Value="50" />
-            <Setter Property="Margin"
-                    Value="0,0,0,20" />
-            <Setter Property="GlyphSize"
-                    Value="2" />
-            <Setter Property="GlyphBrush"
-                    Value="#1ABBEA" />
-        </Style>
-    </pu:PendingBoxSettings.SpinStyle>
-    <pu:PendingBoxSettings.ContentTemplate>
-        <DataTemplate>
-            <Grid VerticalAlignment="Center">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <pu:Spin x:Name="PART_Spin" />
-                <TextBlock x:Name="PART_CaptionTextBlock"
-                           Grid.Row="1"
-                           Margin="5,5,0,0"
-                           TextAlignment="Center" />
-                <TextBlock x:Name="PART_MessageTextBlock"
-                           Grid.Row="2"
-                           TextWrapping="Wrap"
-                           TextAlignment="Center" />
-                <Button x:Name="PART_CancelButton"
-                        Grid.Row="3"
-                        Visibility="Collapsed"
-                        HorizontalAlignment="Center"
-                        Style="{x:Null}" />
-            </Grid>
-        </DataTemplate>
-    </pu:PendingBoxSettings.ContentTemplate>
-</pu:PendingBoxSettings>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:pu="https://opensource.panuon.com/wpf-ui">
+    <!--注意，出于某种未知的原因，无论是否在App.xaml中直接定义，都需要在根资源字典中再嵌套一层资源字典。-->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+            <!--x:Key的值是任意的，没有特殊要求-->
+            <pu:PendingBoxSettings x:Key="pendingSettings">
+                <pu:PendingBoxSettings.WindowStyle>
+                    <Style TargetType="Window" BasedOn="{StaticResource {x:Static pu:PendingBox.WindowStyleKey}}">
+                        <Setter Property="Padding" Value="20,0,20,20" />
+                        <Setter Property="MinWidth" Value="300" />
+                        <Setter Property="MinHeight" Value="180" />
+                        <Setter Property="MaxWidth" Value="300" />
+                        <Setter Property="MaxHeight" Value="180" />
+                        <Setter Property="SizeToContent" Value="Manual" />
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="pu:WindowXCaption.Background" Value="Transparent" />
+                        <Setter Property="BorderBrush" Value="Gray" />
+                        <Setter Property="BorderThickness" Value="1" />
+                        <Setter Property="Background" Value="#1E1E1E" />
+                    </Style>
+                </pu:PendingBoxSettings.WindowStyle>
+                <pu:PendingBoxSettings.SpinStyle>
+                    <Style TargetType="pu:Spin" BasedOn="{StaticResource {x:Static pu:PendingBox.SpinStyleKey}}">
+                        <Setter Property="SpinStyle" Value="Ring2" />
+                        <Setter Property="Width" Value="50" />
+                        <Setter Property="Height" Value="50" />
+                        <Setter Property="Margin" Value="0,0,0,20" />
+                        <Setter Property="GlyphSize" Value="2" />
+                        <Setter Property="GlyphBrush" Value="#1ABBEA" />
+                    </Style>
+                </pu:PendingBoxSettings.SpinStyle>
+                <pu:PendingBoxSettings.ContentTemplate>
+                    <DataTemplate>
+                        <Grid VerticalAlignment="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <pu:Spin x:Name="PART_Spin" />
+                            <TextBlock x:Name="PART_CaptionTextBlock" Grid.Row="1" Margin="5,5,0,0" extAlignment="Center" />
+                            <TextBlock x:Name="PART_MessageTextBlock" Grid.Row="2" TextWrapping="Wrap" TextAlignment="Center" />
+                            <Button x:Name="PART_CancelButton" Grid.Row="3" Visibility="Collapsed" HorizontalAlignment="Center" Style="{x:Null}" />
+                        </Grid>
+                    </DataTemplate>
+                </pu:PendingBoxSettings.ContentTemplate>
+            </pu:PendingBoxSettings>
+        </ResourceDictionary>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
 ```
   
 ```

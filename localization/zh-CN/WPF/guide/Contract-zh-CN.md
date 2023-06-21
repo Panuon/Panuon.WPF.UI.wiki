@@ -1,7 +1,7 @@
 # 命名与约定
 [返回目录](Home-zh-CN)  
 
-适用于:&nbsp;&nbsp; _`v1.0.0`_ 或更新的版本  
+适用于:&nbsp;&nbsp; _`v1.1.12`_ 或更新的版本  
   
 本篇文档假定你已清楚如何使用WPF资源字典。资源字典可以被添加在 `App.xaml` 中来获得全局效果，或是放置在控件的 `Resources` 属性中来影响该控件及其所有子控件的效果。  
 有关如何使用资源字典（`ResourceDictionary`），或如何使用合并资源字典（`MergedResourceDictionaries`），请使用这些关键字查阅WPF教程。  
