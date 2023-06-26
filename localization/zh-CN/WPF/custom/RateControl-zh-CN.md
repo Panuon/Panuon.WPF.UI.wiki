@@ -1,4 +1,4 @@
-# RateControl 评分控件
+# RateControl 评分
 [返回目录](Home-zh-CN)  
 
 适用于:&nbsp;&nbsp; _`v1.1.8`_ 或更新的版本  

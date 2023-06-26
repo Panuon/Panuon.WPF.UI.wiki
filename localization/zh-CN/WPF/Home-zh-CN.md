@@ -46,7 +46,8 @@ Panuon.WPF.UI为每一种控件都提供了大量的属性，使你能够方便�
 [Carousel 轮播](Carousel-zh-CN)  
 [MultiComboBox 多选下拉框](MultiComboBox-zh-CN)  
 [NumberInput 数字输入框](NumberInput-zh-CN)  
-[RateControl 评分控件](RateControl-zh-CN)  
+[RateControl 评分](RateControl-zh-CN)  
+[Timeline 时间轴](Timeline-zh-CN)  
   
 ### 辅助类
 [WindowXCaption 窗体X标题栏辅助类](WindowXCaption-zh-CN)  
